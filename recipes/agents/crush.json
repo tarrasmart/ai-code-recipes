@@ -1,0 +1,170 @@
+{
+  "id": "crush",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Crush",
+  "publisher": "Charm",
+  "monogram": "Cr",
+  "tier": "community",
+  "licence": {
+    "name": "FSL-1.1-MIT",
+    "url": "https://github.com/charmbracelet/crush/blob/v0.102.0/LICENSE.md"
+  },
+  "links": {
+    "terms": "https://hyper.charm.land/legal/terms-of-service",
+    "privacy": "https://hyper.charm.land/legal/privacy-policy"
+  },
+  "providers": [
+    "Charm Hyper",
+    "Anthropic",
+    "OpenAI"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 300,
+  "diskMb": 80,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "0.102.0",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/charmbracelet/crush/releases/download/v0.102.0/crush_0.102.0_Linux_x86_64.tar.gz",
+              "sha256": "7930cc14a2dec3a857ddd2070c863c1c5d7edb335d20cdfb65a5b44e62a0ca1e",
+              "extract": "tar.gz",
+              "binary": "crush_0.102.0_Linux_x86_64/crush",
+              "dest": "~/.local/bin/crush",
+              "display": "curl -fsSLO https://github.com/charmbracelet/crush/releases/download/v0.102.0/crush_0.102.0_Linux_x86_64.tar.gz && tar -xzf crush_0.102.0_Linux_x86_64.tar.gz && install -m 755 crush_0.102.0_Linux_x86_64/crush ~/.local/bin/crush"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/charmbracelet/crush/releases/download/v0.102.0/crush_0.102.0_Linux_arm64.tar.gz",
+              "sha256": "311e0a5b67e595ad2b6f2276181bcea78c396ac220541544fdd1b419c4ba62d1",
+              "extract": "tar.gz",
+              "binary": "crush_0.102.0_Linux_arm64/crush",
+              "dest": "~/.local/bin/crush",
+              "display": "curl -fsSLO https://github.com/charmbracelet/crush/releases/download/v0.102.0/crush_0.102.0_Linux_arm64.tar.gz && tar -xzf crush_0.102.0_Linux_arm64.tar.gz && install -m 755 crush_0.102.0_Linux_arm64/crush ~/.local/bin/crush"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "@charmland/crush",
+              "version": "0.102.0",
+              "integrity": "sha512-skvwLRbIpgEwrfnf9duR1nAreSiEagX21it4PFz+mh12M7D62GRD52UFJ8kAxxhefXyt9dtH/qIJg4jo71kUsg==",
+              "display": "npm install -g @charmland/crush@0.102.0"
+            }
+          ]
+        },
+        "releaseNotes": "https://github.com/charmbracelet/crush/releases/tag/v0.102.0",
+        "resume": {
+          "latestArgv": [
+            "crush",
+            "--continue"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/crush"
+        ],
+        "display": "rm -rf ~/.local/bin/crush"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/crush"
+        ],
+        "display": "rm -rf ~/.local/bin/crush"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@charmland/crush",
+        "display": "npm uninstall -g @charmland/crush"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "crush",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "display": "Crush never updates itself"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "device_code",
+        "subscription": true,
+        "argv": [
+          "crush",
+          "login"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ],
+    "signOut": {
+      "argv": [
+        "crush",
+        "logout"
+      ]
+    },
+    "credentialPaths": [
+      "~/.local/share/crush/crush.json"
+    ]
+  },
+  "launch": {
+    "argv": [
+      "crush"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {},
+    "balanced": null,
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u001b",
+    "mention": "@{path}"
+  },
+  "userCommandFolders": [
+    "~/.config/crush/skills",
+    ".crush/skills"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Runs on your computer or server in this version."
+  ]
+}

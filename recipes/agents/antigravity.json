@@ -1,0 +1,183 @@
+{
+  "id": "antigravity",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Antigravity CLI",
+  "publisher": "Google",
+  "monogram": "AG",
+  "tier": "experimental",
+  "licence": {
+    "name": "Antigravity Terms",
+    "url": "https://antigravity.google/terms"
+  },
+  "links": {
+    "terms": "https://antigravity.google/terms",
+    "privacy": "https://policies.google.com/privacy",
+    "prices": "https://one.google.com/about/google-ai-plans/"
+  },
+  "providers": [
+    "Google"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 260,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": [
+      "va39",
+      "lse_atomics"
+    ]
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "1.5.13",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "archive",
+              "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.13-5999302598852608/linux-x64/cli_linux_x64.tar.gz",
+              "sha256": "7fa9cc6df0d09562693d637c406a86c1b0f52ab3364714b1fd2d79cc6060d4b2",
+              "extract": "tar.gz",
+              "binary": "antigravity",
+              "dest": "~/.local/bin/agy",
+              "display": "curl -fsSLO https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.13-5999302598852608/linux-x64/cli_linux_x64.tar.gz && tar -xzf cli_linux_x64.tar.gz && install -m 755 antigravity ~/.local/bin/agy"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "archive",
+              "url": "https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.13-5999302598852608/linux-arm/cli_linux_arm64.tar.gz",
+              "sha256": "36596ad8038531fd75f0e97b5ba8967a30f2fd67f8d9c61959d2e4761d7b215f",
+              "extract": "tar.gz",
+              "binary": "antigravity",
+              "dest": "~/.local/bin/agy",
+              "display": "curl -fsSLO https://storage.googleapis.com/antigravity-public/antigravity-cli/1.5.13-5999302598852608/linux-arm/cli_linux_arm64.tar.gz && tar -xzf cli_linux_arm64.tar.gz && install -m 755 antigravity ~/.local/bin/agy"
+            }
+          ]
+        },
+        "resume": {
+          "latestArgv": [
+            "agy",
+            "--continue"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/agy"
+        ],
+        "display": "rm -rf ~/.local/bin/agy"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/agy"
+        ],
+        "display": "rm -rf ~/.local/bin/agy"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "agy",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "env": {
+      "AGY_CLI_DISABLE_AUTO_UPDATE": "true"
+    },
+    "display": "Auto-update off (AGY_CLI_DISABLE_AUTO_UPDATE=true)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "agy"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ]
+  },
+  "launch": {
+    "argv": [
+      "agy"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": { "args": ["--mode", "default"] },
+    "balanced": { "args": ["--mode", "accept-edits"] },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u0003",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compact",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/resume",
+      "text": "Open an earlier conversation."
+    },
+    {
+      "name": "/plan",
+      "text": "Plan before changing files."
+    },
+    {
+      "name": "/diff",
+      "text": "Show the changes."
+    },
+    {
+      "name": "/permissions",
+      "text": "Manage what it may do."
+    },
+    {
+      "name": "/context",
+      "text": "Show the context use."
+    },
+    {
+      "name": "/usage",
+      "text": "Show the quota use."
+    },
+    {
+      "name": "/logout",
+      "text": "Sign out."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.gemini/antigravity-cli/skills",
+    ".agents/skills"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Linux computers only in this version.",
+    "Runs on your computer or server in this version."
+  ]
+}

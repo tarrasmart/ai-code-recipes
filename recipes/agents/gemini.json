@@ -1,0 +1,212 @@
+{
+  "id": "gemini",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Gemini CLI",
+  "publisher": "Google",
+  "monogram": "Gm",
+  "tier": "community",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/google-gemini/gemini-cli/blob/v0.70.0/LICENSE"
+  },
+  "links": {
+    "terms": "https://github.com/google-gemini/gemini-cli/blob/v0.70.0/docs/resources/tos-privacy.md",
+    "privacy": "https://policies.google.com/privacy",
+    "prices": "https://geminicli.com/plans/"
+  },
+  "providers": [
+    "Google"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "node",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 93,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "0.70.0",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "npm",
+              "package": "@google/gemini-cli",
+              "version": "0.70.0",
+              "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
+              "display": "npm install -g @google/gemini-cli@0.70.0"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "npm",
+              "package": "@google/gemini-cli",
+              "version": "0.70.0",
+              "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
+              "display": "npm install -g @google/gemini-cli@0.70.0"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "@google/gemini-cli",
+              "version": "0.70.0",
+              "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
+              "display": "npm install -g @google/gemini-cli@0.70.0"
+            }
+          ]
+        },
+        "releaseNotes": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.70.0",
+        "resume": {
+          "latestArgv": [
+            "gemini",
+            "--resume"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@google/gemini-cli",
+        "display": "npm uninstall -g @google/gemini-cli"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@google/gemini-cli",
+        "display": "npm uninstall -g @google/gemini-cli"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@google/gemini-cli",
+        "display": "npm uninstall -g @google/gemini-cli"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "gemini",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "settings": {
+      "target": "managed_block",
+      "path": "~/.gemini/settings.json",
+      "format": "json",
+      "content": {
+        "general": {
+          "enableAutoUpdate": false,
+          "enableAutoUpdateNotification": false
+        }
+      }
+    },
+    "display": "Auto-update off (general.enableAutoUpdate: false)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "gemini"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ],
+    "credentialPaths": [
+      "~/.gemini/oauth_creds.json"
+    ]
+  },
+  "launch": {
+    "argv": [
+      "gemini"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {
+      "args": [
+        "--approval-mode",
+        "default"
+      ]
+    },
+    "balanced": {
+      "args": [
+        "--approval-mode",
+        "auto_edit"
+      ]
+    },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u0003",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compress",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/clear",
+      "text": "Start a new conversation."
+    },
+    {
+      "name": "/init",
+      "text": "Write a GEMINI.md for this project."
+    },
+    {
+      "name": "/resume",
+      "text": "Open an earlier conversation."
+    },
+    {
+      "name": "/model",
+      "text": "Choose the model."
+    },
+    {
+      "name": "/memory",
+      "text": "Show or change the GEMINI.md memory."
+    },
+    {
+      "name": "/auth",
+      "text": "Change the sign-in method."
+    },
+    {
+      "name": "/help",
+      "text": "Show Gemini CLI's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.gemini/commands",
+    ".gemini/commands",
+    "~/.gemini/skills",
+    ".gemini/skills"
+  ],
+  "instructionFile": "GEMINI.md",
+  "notes": [
+    "Needs a paid Gemini API key or a Code Assist licence.",
+    "Runs on your computer or server in this version."
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "vibe",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Mistral Vibe",
+  "publisher": "Mistral AI",
+  "monogram": "MV",
+  "tier": "community",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/mistralai/mistral-vibe/blob/v3.1.4/LICENSE"
+  },
+  "links": {
+    "terms": "https://mistral.ai/terms",
+    "privacy": "https://legal.mistral.ai/terms/privacy-policy"
+  },
+  "providers": [
+    "Mistral AI"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "python",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 150,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "3.1.4",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "uv",
+              "package": "mistral-vibe",
+              "version": "3.1.4",
+              "hashes": [
+                "sha256:e9bac639bbcdb0cdf3b79f26e6751d0c1651958a6401ac463a7e4c678a8a31ef"
+              ],
+              "python": "3.14",
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "uv",
+              "package": "mistral-vibe",
+              "version": "3.1.4",
+              "hashes": [
+                "sha256:6a5806aab9b0db312bfcc0dfe3a326846a520ff6dff2329697520b4b81d4cf82"
+              ],
+              "python": "3.14",
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "uv",
+              "package": "mistral-vibe",
+              "version": "3.1.4",
+              "hashes": [
+                "sha256:48efde9fe6de36bac2ee13b93ae06f636507ce41b4ea2135324724db1f239832",
+                "sha256:6701299f31fb49b1c7de6ab50f43a8a3da0a2aa7f607e527e9a9c358f8e69ade"
+              ],
+              "python": "3.14",
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+            }
+          ]
+        },
+        "releaseNotes": "https://github.com/mistralai/mistral-vibe/releases/tag/v3.1.4",
+        "resume": {
+          "latestArgv": [
+            "vibe",
+            "--continue"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "uv_uninstall",
+        "package": "mistral-vibe",
+        "display": "uv tool uninstall mistral-vibe"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "uv_uninstall",
+        "package": "mistral-vibe",
+        "display": "uv tool uninstall mistral-vibe"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "uv_uninstall",
+        "package": "mistral-vibe",
+        "display": "uv tool uninstall mistral-vibe"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "vibe",
+      "--version"
+    ],
+    "versionPattern": "^vibe ([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "settings": {
+      "target": "managed_block",
+      "path": "~/.vibe/config.toml",
+      "format": "toml",
+      "content": "enable_update_checks = false"
+    },
+    "display": "Update check off (enable_update_checks = false)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "vibe",
+          "--setup"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false,
+        "argv": [
+          "vibe",
+          "--setup"
+        ]
+      }
+    ],
+    "credentialPaths": [
+      "~/.vibe/.env"
+    ]
+  },
+  "launch": {
+    "argv": [
+      "vibe"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {
+      "args": [
+        "--approval-policy",
+        "ask"
+      ]
+    },
+    "balanced": {
+      "args": [
+        "--approval-policy",
+        "accept-edits"
+      ]
+    },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u001b",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compact",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/clear",
+      "text": "Start a new conversation."
+    },
+    {
+      "name": "/resume",
+      "text": "Open an earlier conversation."
+    },
+    {
+      "name": "/model",
+      "text": "Choose the model."
+    },
+    {
+      "name": "/rewind",
+      "text": "Go back to an earlier point."
+    },
+    {
+      "name": "/status",
+      "text": "Show the model and the sign-in in use."
+    },
+    {
+      "name": "/config",
+      "text": "Edit the settings."
+    },
+    {
+      "name": "/help",
+      "text": "Show Vibe's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.vibe/skills",
+    ".vibe/skills"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Runs on your computer or server in this version."
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "bundleVersion": 2,
+  "publisher": "Tarrasmart",
+  "config": {},
+  "recipes": [
+    "codex",
+    "claude",
+    "opencode",
+    "aider",
+    "copilot",
+    "gemini",
+    "muse",
+    "crush",
+    "goose",
+    "qwen",
+    "cline",
+    "pi",
+    "vibe",
+    "kimi",
+    "antigravity",
+    "cursor",
+    "amp",
+    "droid",
+    "kiro",
+    "grok"
+  ],
+  "changes": [
+    {
+      "recipe": "codex",
+      "kind": "update",
+      "text": "Codex CLI: Cautious and Balanced keep Codex asking you before it acts; Autonomous is not offered. Sessions resume after a restart."
+    },
+    {
+      "recipe": "claude",
+      "kind": "update",
+      "text": "Claude Code: each profile sets its permission mode for the session (asks, accepts edits, or bypasses in Autonomous only)."
+    },
+    {
+      "recipe": "opencode",
+      "kind": "update",
+      "text": "OpenCode: Cautious asks before edits and commands, Balanced allows edits and asks for commands; no Autonomous. Sessions resume."
+    },
+    {
+      "recipe": "aider",
+      "kind": "update",
+      "text": "Aider: offered in Balanced only, because AI Code cannot see its actions to guard them."
+    },
+    {
+      "recipe": "copilot",
+      "kind": "update",
+      "text": "GitHub Copilot CLI: Balanced lets it write files without asking; no Autonomous. Its card now shows GH."
+    },
+    {
+      "recipe": "gemini",
+      "kind": "new",
+      "text": "Gemini CLI 0.70.0 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "muse",
+      "kind": "new",
+      "text": "Muse Code 1.4.24-R9131.1 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "crush",
+      "kind": "new",
+      "text": "Crush 0.102.0 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "goose",
+      "kind": "new",
+      "text": "Goose 1.60.1 (Community) runs on this phone from its Google Play module."
+    },
+    {
+      "recipe": "qwen",
+      "kind": "new",
+      "text": "Qwen Code 0.28.3 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "cline",
+      "kind": "new",
+      "text": "Cline 3.0.74 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "pi",
+      "kind": "new",
+      "text": "Pi 1.6.0 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "vibe",
+      "kind": "new",
+      "text": "Mistral Vibe 3.1.4 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "kimi",
+      "kind": "new",
+      "text": "Kimi Code 2.7.2 (Community) runs on your computer or server."
+    },
+    {
+      "recipe": "antigravity",
+      "kind": "new",
+      "text": "Antigravity CLI 1.5.13 (Experimental) runs on your computer or server."
+    },
+    {
+      "recipe": "cursor",
+      "kind": "new",
+      "text": "Cursor CLI 2026.11.19-f005e9d (Experimental) runs on your computer or server."
+    },
+    {
+      "recipe": "amp",
+      "kind": "new",
+      "text": "Amp 0.0.1795233642-g42d75f (Experimental) runs on your computer or server."
+    },
+    {
+      "recipe": "droid",
+      "kind": "new",
+      "text": "Factory Droid 1.17.0 (Experimental) runs on your computer or server."
+    },
+    {
+      "recipe": "kiro",
+      "kind": "new",
+      "text": "Kiro CLI 3.5.0 (Experimental) runs on your computer or server."
+    },
+    {
+      "recipe": "grok",
+      "kind": "new",
+      "text": "Grok Build 1.0.92 (Experimental) runs on your computer or server."
+    }
+  ]
+}

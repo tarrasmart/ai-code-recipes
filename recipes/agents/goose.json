@@ -1,0 +1,225 @@
+{
+  "id": "goose",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Goose",
+  "publisher": "Goose project (AAIF)",
+  "monogram": "Go",
+  "tier": "community",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/aaif-goose/goose/blob/v1.60.1/LICENSE"
+  },
+  "providers": [
+    "Anthropic",
+    "OpenAI",
+    "OpenRouter"
+  ],
+  "runClass": "local_module",
+  "module": "pack-goose",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 300,
+  "diskMb": 170,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "1.60.1",
+        "install": {
+          "android-arm64": [
+            {
+              "kind": "module",
+              "module": "pack-goose",
+              "display": "Google Play: download AI Code's Goose 1.60.1 module (the vendor's unmodified binary, with its licence)"
+            }
+          ],
+          "linux-x64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/aaif-goose/goose/releases/download/v1.60.1/goose-x86_64-unknown-linux-gnu.tar.gz",
+              "sha256": "0327b1857f8030343f59b77503e0455629bbf472c2901cb94b88389d6278635a",
+              "extract": "tar.gz",
+              "binary": "goose",
+              "dest": "~/.local/bin/goose",
+              "display": "curl -fsSLO https://github.com/aaif-goose/goose/releases/download/v1.60.1/goose-x86_64-unknown-linux-gnu.tar.gz && tar -xzf goose-x86_64-unknown-linux-gnu.tar.gz && install -m 755 goose ~/.local/bin/goose"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/aaif-goose/goose/releases/download/v1.60.1/goose-aarch64-unknown-linux-gnu.tar.gz",
+              "sha256": "6a962a0ba55829e00f6f297dff736d53b9bdc8da84f0f49c4768e2557ac39cbe",
+              "extract": "tar.gz",
+              "binary": "goose",
+              "dest": "~/.local/bin/goose",
+              "display": "curl -fsSLO https://github.com/aaif-goose/goose/releases/download/v1.60.1/goose-aarch64-unknown-linux-gnu.tar.gz && tar -xzf goose-aarch64-unknown-linux-gnu.tar.gz && install -m 755 goose ~/.local/bin/goose"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "script",
+              "url": "https://github.com/aaif-goose/goose/releases/download/v1.60.1/download_cli.sh",
+              "sha256": "710f208cf0225ac330f71cc1540d36b10a6be7a850334b5ec4770fe96fbc57c4",
+              "shell": "bash",
+              "display": "curl -fsSL https://github.com/aaif-goose/goose/releases/download/v1.60.1/download_cli.sh | GOOSE_VERSION=1.60.1 CONFIGURE=false bash",
+              "env": {
+                "GOOSE_VERSION": "1.60.1",
+                "CONFIGURE": "false"
+              }
+            }
+          ]
+        },
+        "releaseNotes": "https://github.com/aaif-goose/goose/releases/tag/v1.60.1",
+        "resume": {
+          "latestArgv": [
+            "goose",
+            "session",
+            "--resume"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "android-arm64": [
+      {
+        "kind": "module_uninstall",
+        "module": "pack-goose",
+        "display": "Google Play: remove AI Code's Goose module"
+      }
+    ],
+    "linux-x64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/goose"
+        ],
+        "display": "rm -rf ~/.local/bin/goose"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/goose"
+        ],
+        "display": "rm -rf ~/.local/bin/goose"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/goose"
+        ],
+        "display": "rm -rf ~/.local/bin/goose"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "goose",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "display": "Goose never updates itself"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "api_key",
+        "subscription": false,
+        "argv": [
+          "goose",
+          "configure"
+        ]
+      },
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "goose",
+          "configure"
+        ]
+      }
+    ],
+    "credentialPaths": [
+      "~/.config/goose/secrets.yaml",
+      "~/.config/goose/chatgpt_codex/tokens.json"
+    ],
+    "callbackPorts": [
+      1455
+    ]
+  },
+  "launch": {
+    "argv": [
+      "goose"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {
+      "env": {
+        "GOOSE_MODE": "approve"
+      }
+    },
+    "balanced": null,
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u0003",
+    "mention": "{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compact",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/clear",
+      "text": "Clear the conversation."
+    },
+    {
+      "name": "/mode",
+      "text": "Choose how Goose asks before tools."
+    },
+    {
+      "name": "/model",
+      "text": "Show or choose the model."
+    },
+    {
+      "name": "/status",
+      "text": "Show the session, model and tokens."
+    },
+    {
+      "name": "/skills",
+      "text": "List or load skills."
+    },
+    {
+      "name": "/help",
+      "text": "Show Goose's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.agents/skills",
+    ".agents/skills"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Runs on this phone from its Google Play module.",
+    "Without a profile Goose runs tools without asking."
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "id": "droid",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Factory Droid",
+  "publisher": "Factory",
+  "monogram": "FD",
+  "tier": "experimental",
+  "licence": {
+    "name": "Factory Terms of Service",
+    "url": "https://factory.com/terms-of-service"
+  },
+  "links": {
+    "terms": "https://factory.com/terms-of-service",
+    "privacy": "https://factory.com/privacy-policy",
+    "prices": "https://factory.ai/pricing"
+  },
+  "providers": [
+    "Factory"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "bun",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 350,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "1.17.0",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "npm",
+              "package": "droid",
+              "version": "1.17.0",
+              "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
+              "display": "npm install -g droid@1.17.0"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "npm",
+              "package": "droid",
+              "version": "1.17.0",
+              "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
+              "display": "npm install -g droid@1.17.0"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "droid",
+              "version": "1.17.0",
+              "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
+              "display": "npm install -g droid@1.17.0"
+            }
+          ]
+        },
+        "resume": {
+          "latestArgv": [
+            "droid",
+            "--resume"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "droid",
+        "display": "npm uninstall -g droid"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "droid",
+        "display": "npm uninstall -g droid"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "npm_uninstall",
+        "package": "droid",
+        "display": "npm uninstall -g droid"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "droid",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "env": {
+      "FACTORY_DROID_AUTO_UPDATE_ENABLED": "false"
+    },
+    "display": "Auto-update off (FACTORY_DROID_AUTO_UPDATE_ENABLED=false)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "droid"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ]
+  },
+  "launch": {
+    "argv": [
+      "droid"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {
+      "args": ["--settings", "{sessionDir}/droid-settings.json"],
+      "settings": { "target": "session_file", "path": "{sessionDir}/droid-settings.json", "format": "json", "content": { "sessionDefaultSettings": { "autonomyLevel": "off", "autonomyMode": "normal" } } }
+    },
+    "balanced": {
+      "args": ["--auto", "low", "--settings", "{sessionDir}/droid-settings.json"],
+      "settings": { "target": "session_file", "path": "{sessionDir}/droid-settings.json", "format": "json", "content": { "sessionDefaultSettings": { "autonomyLevel": "low", "autonomyMode": "auto-low" } } }
+    },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u0003",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compress",
+      "text": "Summarise into a new session."
+    },
+    {
+      "name": "/clear",
+      "text": "Clear the conversation."
+    },
+    {
+      "name": "/sessions",
+      "text": "Open an earlier session."
+    },
+    {
+      "name": "/model",
+      "text": "Choose the model."
+    },
+    {
+      "name": "/review",
+      "text": "Review the changes."
+    },
+    {
+      "name": "/status",
+      "text": "Show the session status."
+    },
+    {
+      "name": "/help",
+      "text": "Show Droid's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.factory/commands",
+    ".factory/commands"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Runs on your computer or server in this version."
+  ]
+}

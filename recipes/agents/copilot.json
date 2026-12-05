@@ -1,0 +1,90 @@
+{
+  "id": "copilot",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "GitHub Copilot CLI",
+  "publisher": "GitHub",
+  "monogram": "GH",
+  "tier": "verified",
+  "licence": { "name": "GitHub Copilot CLI License", "url": "https://github.com/github/copilot-cli/blob/main/LICENSE.md" },
+  "links": {
+    "terms": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+    "privacy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement",
+    "prices": "https://github.com/features/copilot/plans"
+  },
+  "providers": ["GitHub"],
+  "runClass": "via_host",
+  "runtimeClass": "node",
+  "memoryClass": "light",
+  "memoryMb": 403,
+  "diskMb": 491,
+  "requirements": { "minCapacityClass": "C1", "needsGit": false, "checks": [] },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "1.0.114",
+        "testedAt": 1794960000000,
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "npm",
+              "package": "@github/copilot",
+              "version": "1.0.114",
+              "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
+              "display": "npm install -g @github/copilot@1.0.114"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "npm",
+              "package": "@github/copilot",
+              "version": "1.0.114",
+              "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
+              "display": "npm install -g @github/copilot@1.0.114"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "@github/copilot",
+              "version": "1.0.114",
+              "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
+              "display": "npm install -g @github/copilot@1.0.114"
+            }
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [{ "kind": "npm_uninstall", "package": "@github/copilot", "display": "npm uninstall -g @github/copilot" }],
+    "linux-arm64": [{ "kind": "npm_uninstall", "package": "@github/copilot", "display": "npm uninstall -g @github/copilot" }],
+    "macos": [{ "kind": "npm_uninstall", "package": "@github/copilot", "display": "npm uninstall -g @github/copilot" }]
+  },
+  "health": { "argv": ["copilot", "--version"], "versionPattern": "^GitHub Copilot CLI ([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z]+(?:\\.[0-9A-Za-z]+)*)?)", "timeoutMs": 15000 },
+  "updateOff": {
+    "env": { "COPILOT_AUTO_UPDATE": "false" },
+    "args": ["--no-auto-update"],
+    "display": "Auto-update off (--no-auto-update, COPILOT_AUTO_UPDATE=false)"
+  },
+  "signIn": { "methods": [{ "kind": "device_code", "subscription": true, "argv": ["copilot"] }] },
+  "launch": { "argv": ["copilot"], "env": {}, "args": [] },
+  "profiles": {
+    "cautious": {},
+    "balanced": { "args": ["--allow-tool", "write"] },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": { "submitKey": "\r", "interruptKey": "\u001b", "mention": "@{path}" },
+  "slashCommands": [
+    { "name": "/clear", "text": "Clear the conversation." },
+    { "name": "/model", "text": "Choose the model." },
+    { "name": "/usage", "text": "Show this session's usage." },
+    { "name": "/cwd", "text": "Change the working folder." },
+    { "name": "/add-dir", "text": "Allow a folder." },
+    { "name": "/help", "text": "Show Copilot's commands." }
+  ],
+  "instructionFile": "AGENTS.md"
+}
