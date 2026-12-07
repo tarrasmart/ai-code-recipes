@@ -1,0 +1,104 @@
+{
+  "id": "claude",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Claude Code",
+  "publisher": "Anthropic",
+  "monogram": "CC",
+  "tier": "verified",
+  "licence": { "name": "Anthropic Commercial Terms", "url": "https://www.anthropic.com/legal/commercial-terms" },
+  "links": {
+    "terms": "https://www.anthropic.com/legal/consumer-terms",
+    "privacy": "https://www.anthropic.com/legal/privacy",
+    "prices": "https://www.anthropic.com/pricing"
+  },
+  "providers": ["Anthropic"],
+  "runClass": "via_host",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 170,
+  "diskMb": 355,
+  "requirements": { "minCapacityClass": "C1", "needsGit": false, "checks": [] },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "2.1.327",
+        "testedAt": 1794960000000,
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "script",
+              "url": "https://claude.ai/install.sh",
+              "sha256": "3a68d3406cf674e17bed1733a4dcf37805e2e47d87417700007d7e1aa766a944",
+              "shell": "bash",
+              "args": ["2.1.327"],
+              "display": "curl -fsSL https://claude.ai/install.sh | bash -s 2.1.327"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "script",
+              "url": "https://claude.ai/install.sh",
+              "sha256": "3a68d3406cf674e17bed1733a4dcf37805e2e47d87417700007d7e1aa766a944",
+              "shell": "bash",
+              "args": ["2.1.327"],
+              "display": "curl -fsSL https://claude.ai/install.sh | bash -s 2.1.327"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "script",
+              "url": "https://claude.ai/install.sh",
+              "sha256": "3a68d3406cf674e17bed1733a4dcf37805e2e47d87417700007d7e1aa766a944",
+              "shell": "bash",
+              "args": ["2.1.327"],
+              "display": "curl -fsSL https://claude.ai/install.sh | bash -s 2.1.327"
+            }
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      { "kind": "remove", "paths": ["~/.local/bin/claude", "~/.local/share/claude"], "display": "rm -rf ~/.local/bin/claude ~/.local/share/claude" }
+    ],
+    "linux-arm64": [
+      { "kind": "remove", "paths": ["~/.local/bin/claude", "~/.local/share/claude"], "display": "rm -rf ~/.local/bin/claude ~/.local/share/claude" }
+    ],
+    "macos": [
+      { "kind": "remove", "paths": ["~/.local/bin/claude", "~/.local/share/claude"], "display": "rm -rf ~/.local/bin/claude ~/.local/share/claude" }
+    ]
+  },
+  "health": { "argv": ["claude", "--version"], "versionPattern": "^([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?) \\(Claude Code\\)", "timeoutMs": 10000 },
+  "updateOff": { "env": { "DISABLE_UPDATES": "1" }, "display": "Auto-updates off (DISABLE_UPDATES=1)" },
+  "signIn": {
+    "methods": [
+      { "kind": "browser", "subscription": true, "argv": ["claude"] },
+      { "kind": "api_key", "subscription": false }
+    ],
+    "credentialPaths": ["~/.claude/.credentials.json"]
+  },
+  "launch": { "argv": ["claude"], "env": {}, "args": [] },
+  "profiles": {
+    "cautious": { "settings": { "target": "session_file", "path": "{sessionDir}/claude-settings.json", "format": "json", "content": { "permissions": { "defaultMode": "default" } } } },
+    "balanced": { "settings": { "target": "session_file", "path": "{sessionDir}/claude-settings.json", "format": "json", "content": { "permissions": { "defaultMode": "acceptEdits" } } } },
+    "autonomous": { "settings": { "target": "session_file", "path": "{sessionDir}/claude-settings.json", "format": "json", "content": { "permissions": { "defaultMode": "bypassPermissions" } } } }
+  },
+  "guardCoverage": "all_tools",
+  "terminal": { "submitKey": "\r", "interruptKey": "\u001b", "mention": "@{path}" },
+  "slashCommands": [
+    { "name": "/compact", "text": "Summarise the conversation to save context." },
+    { "name": "/clear", "text": "Start a new conversation." },
+    { "name": "/init", "text": "Write a CLAUDE.md for this project." },
+    { "name": "/review", "text": "Review the changes." },
+    { "name": "/model", "text": "Choose the model." },
+    { "name": "/cost", "text": "Show this session's usage." },
+    { "name": "/help", "text": "Show Claude Code's commands." }
+  ],
+  "userCommandFolders": ["~/.claude/commands", ".claude/commands", "~/.claude/skills", ".claude/skills"],
+  "instructionFile": "CLAUDE.md",
+  "notes": ["Runs on your computer or server in this version."]
+}

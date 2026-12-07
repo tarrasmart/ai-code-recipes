@@ -1,0 +1,132 @@
+{
+  "id": "codex",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Codex CLI",
+  "publisher": "OpenAI",
+  "monogram": "Cx",
+  "tier": "verified",
+  "licence": { "name": "Apache-2.0", "url": "https://github.com/openai/codex/blob/rust-v0.170.0/LICENSE" },
+  "links": {
+    "terms": "https://openai.com/policies/terms-of-use",
+    "privacy": "https://openai.com/policies/privacy-policy",
+    "prices": "https://openai.com/pricing",
+    "usage": "https://platform.openai.com/usage"
+  },
+  "providers": ["OpenAI"],
+  "runClass": "local_module",
+  "module": "pack-codex",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 350,
+  "diskMb": 406,
+  "requirements": { "minCapacityClass": "C1", "needsGit": true, "checks": [] },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "0.170.0",
+        "testedAt": 1794960000000,
+        "resume": { "argv": ["codex", "resume", "{resumeRef}"], "latestArgv": ["codex", "resume", "--last"], "refPattern": "\"(?:session_id|thread-id)\"\\s*:\\s*\"([0-9A-Fa-f]{8}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{4}-[0-9A-Fa-f]{12})\"", "failurePattern": "(?i)no (?:saved session|rollout) found" },
+        "install": {
+          "android-arm64": [
+            {
+              "kind": "module",
+              "module": "pack-codex",
+              "display": "Google Play: download AI Code's Codex CLI 0.170.0 module (the vendor's unmodified binary, with its licence and NOTICE)"
+            }
+          ],
+          "linux-x64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/openai/codex/releases/download/rust-v0.170.0/codex-x86_64-unknown-linux-musl.tar.gz",
+              "sha256": "d054916ccd28a53820376b8d2f7c875184ca8f40fcd44bbabeb8ee240ce247f5",
+              "extract": "tar.gz",
+              "binary": "codex-x86_64-unknown-linux-musl",
+              "dest": "~/.local/bin/codex",
+              "display": "curl -fsSLO https://github.com/openai/codex/releases/download/rust-v0.170.0/codex-x86_64-unknown-linux-musl.tar.gz && tar -xzf codex-x86_64-unknown-linux-musl.tar.gz && install -m 755 codex-x86_64-unknown-linux-musl ~/.local/bin/codex"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "archive",
+              "url": "https://github.com/openai/codex/releases/download/rust-v0.170.0/codex-aarch64-unknown-linux-musl.tar.gz",
+              "sha256": "0da6b061f6b5223901a5a73e841bd1466596e2ef620d68823360febed2ff7ebc",
+              "extract": "tar.gz",
+              "binary": "codex-aarch64-unknown-linux-musl",
+              "dest": "~/.local/bin/codex",
+              "display": "curl -fsSLO https://github.com/openai/codex/releases/download/rust-v0.170.0/codex-aarch64-unknown-linux-musl.tar.gz && tar -xzf codex-aarch64-unknown-linux-musl.tar.gz && install -m 755 codex-aarch64-unknown-linux-musl ~/.local/bin/codex"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "script",
+              "url": "https://chatgpt.com/codex/install.sh",
+              "sha256": "5a8eea5c3716b555fd8e539db7e5b0e7470bcee5693191b4758a0de373624a70",
+              "shell": "sh",
+              "args": ["--release", "0.170.0"],
+              "env": { "CODEX_NON_INTERACTIVE": "true" },
+              "display": "curl -fsSL https://chatgpt.com/codex/install.sh | sh -s -- --release 0.170.0"
+            }
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "android-arm64": [
+      { "kind": "module_uninstall", "module": "pack-codex", "display": "Google Play: remove AI Code's Codex CLI module" }
+    ],
+    "linux-x64": [{ "kind": "remove", "paths": ["~/.local/bin/codex"], "display": "rm -f ~/.local/bin/codex" }],
+    "linux-arm64": [{ "kind": "remove", "paths": ["~/.local/bin/codex"], "display": "rm -f ~/.local/bin/codex" }],
+    "macos": [
+      {
+        "kind": "remove",
+        "paths": ["~/.local/bin/codex", "~/.codex/packages"],
+        "display": "rm -rf ~/.local/bin/codex ~/.codex/packages"
+      }
+    ]
+  },
+  "health": { "argv": ["codex", "--version"], "versionPattern": "^codex-cli ([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)", "timeoutMs": 10000 },
+  "updateOff": {
+    "settings": {
+      "target": "managed_block",
+      "path": "~/.codex/config.toml",
+      "format": "toml",
+      "content": "check_for_update_on_startup = false"
+    },
+    "display": "Update check off (check_for_update_on_startup = false)"
+  },
+  "signIn": {
+    "methods": [
+      { "kind": "browser", "subscription": true, "argv": ["codex", "login"] },
+      { "kind": "device_code", "subscription": true, "argv": ["codex", "login", "--device-auth"] },
+      { "kind": "api_key", "subscription": false }
+    ],
+    "status": { "argv": ["codex", "login", "status"], "signedIn": "^Logged in", "signedOut": "^Not logged in" },
+    "signOut": { "argv": ["codex", "logout"] },
+    "credentialPaths": ["~/.codex/auth.json"],
+    "callbackPorts": [1455]
+  },
+  "launch": { "argv": ["codex"], "env": {}, "args": [] },
+  "profiles": {
+    "cautious": { "args": ["-a", "on-request", "-c", "approval_policy=\"on-request\"", "-c", "approvals_reviewer=\"user\"", "--sandbox", "danger-full-access"] },
+    "balanced": { "args": ["-a", "on-request", "-c", "approval_policy=\"on-request\"", "-c", "approvals_reviewer=\"user\"", "--sandbox", "danger-full-access"] },
+    "autonomous": null
+  },
+  "guardCoverage": "asked_only",
+  "terminal": { "submitKey": "\r", "interruptKey": "\u001b", "promptPatterns": ["^› "], "mention": "@{path}" },
+  "slashCommands": [
+    { "name": "/compact", "text": "Summarise the conversation to save context." },
+    { "name": "/new", "text": "Start a new conversation." },
+    { "name": "/init", "text": "Write an AGENTS.md for this project." },
+    { "name": "/review", "text": "Review the changes." },
+    { "name": "/diff", "text": "Show the changes, untracked files included." },
+    { "name": "/model", "text": "Choose the model and reasoning effort." },
+    { "name": "/status", "text": "Show the session's settings and usage." }
+  ],
+  "userCommandFolders": ["~/.codex/prompts"],
+  "instructionFile": "AGENTS.md",
+  "notes": ["Needs a git project."]
+}

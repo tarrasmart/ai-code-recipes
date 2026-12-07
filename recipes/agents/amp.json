@@ -1,0 +1,155 @@
+{
+  "id": "amp",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Amp",
+  "publisher": "Amp",
+  "monogram": "Am",
+  "tier": "experimental",
+  "licence": {
+    "name": "Amp Terms of Service",
+    "url": "https://ampcode.com/terms"
+  },
+  "links": {
+    "terms": "https://ampcode.com/terms",
+    "privacy": "https://ampcode.com/privacy-policy",
+    "prices": "https://ampcode.com/pricing"
+  },
+  "providers": [
+    "Amp"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "bun",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 200,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "0.0.1795233642-g42d75f",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "npm",
+              "package": "@ampcode/cli",
+              "version": "0.0.1795233642-g42d75f",
+              "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "npm",
+              "package": "@ampcode/cli",
+              "version": "0.0.1795233642-g42d75f",
+              "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "@ampcode/cli",
+              "version": "0.0.1795233642-g42d75f",
+              "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+            }
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@ampcode/cli",
+        "display": "npm uninstall -g @ampcode/cli"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@ampcode/cli",
+        "display": "npm uninstall -g @ampcode/cli"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@ampcode/cli",
+        "display": "npm uninstall -g @ampcode/cli"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "amp",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "env": {
+      "AMP_SKIP_UPDATE_CHECK": "1"
+    },
+    "display": "Update check off (AMP_SKIP_UPDATE_CHECK=1)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "amp",
+          "login"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ],
+    "signOut": {
+      "argv": [
+        "amp",
+        "logout"
+      ]
+    }
+  },
+  "launch": {
+    "argv": [
+      "amp"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": null,
+    "balanced": null,
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u001b\u001b",
+    "mention": "@{path}"
+  },
+  "userCommandFolders": [
+    "~/.config/amp/skills",
+    ".agents/skills"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Amp runs tools without asking.",
+    "Runs on your computer or server in this version."
+  ]
+}

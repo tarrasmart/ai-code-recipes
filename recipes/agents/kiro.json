@@ -1,0 +1,213 @@
+{
+  "id": "kiro",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Kiro CLI",
+  "publisher": "Amazon Web Services",
+  "monogram": "Kr",
+  "tier": "experimental",
+  "licence": {
+    "name": "AWS Customer Agreement",
+    "url": "https://kiro.dev/license/"
+  },
+  "links": {
+    "terms": "https://aws.amazon.com/service-terms/",
+    "privacy": "https://aws.amazon.com/privacy/",
+    "prices": "https://kiro.dev/pricing/"
+  },
+  "providers": [
+    "Kiro"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "native",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 230,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "3.5.0",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "script",
+              "url": "https://cli.kiro.dev/install",
+              "sha256": "a8bce4c6b740deb61009e3ad10995ec3027a51e6345025f1a2e5048ffdbf4b84",
+              "shell": "bash",
+              "display": "curl -fsSL https://cli.kiro.dev/install | bash -s -- --version 3.5.0",
+              "args": [
+                "--version",
+                "3.5.0"
+              ]
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "script",
+              "url": "https://cli.kiro.dev/install",
+              "sha256": "a8bce4c6b740deb61009e3ad10995ec3027a51e6345025f1a2e5048ffdbf4b84",
+              "shell": "bash",
+              "display": "curl -fsSL https://cli.kiro.dev/install | bash -s -- --version 3.5.0",
+              "args": [
+                "--version",
+                "3.5.0"
+              ]
+            }
+          ],
+          "macos": [
+            {
+              "kind": "script",
+              "url": "https://cli.kiro.dev/install",
+              "sha256": "a8bce4c6b740deb61009e3ad10995ec3027a51e6345025f1a2e5048ffdbf4b84",
+              "shell": "bash",
+              "display": "curl -fsSL https://cli.kiro.dev/install | bash -s -- --version 3.5.0",
+              "args": [
+                "--version",
+                "3.5.0"
+              ]
+            }
+          ]
+        },
+        "resume": {
+          "latestArgv": [
+            "kiro-cli",
+            "chat",
+            "--resume"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/kiro-cli"
+        ],
+        "display": "rm -rf ~/.local/bin/kiro-cli"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/kiro-cli"
+        ],
+        "display": "rm -rf ~/.local/bin/kiro-cli"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "remove",
+        "paths": [
+          "~/.local/bin/kiro-cli"
+        ],
+        "display": "rm -rf ~/.local/bin/kiro-cli"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "kiro-cli",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "env": {
+      "KIRO_NO_AUTO_UPDATE": "1"
+    },
+    "display": "Auto-update off (KIRO_NO_AUTO_UPDATE=1)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "kiro-cli",
+          "login"
+        ]
+      },
+      {
+        "kind": "device_code",
+        "subscription": true,
+        "argv": [
+          "kiro-cli",
+          "login",
+          "--use-device-flow"
+        ]
+      }
+    ],
+    "signOut": {
+      "argv": [
+        "kiro-cli",
+        "logout"
+      ]
+    }
+  },
+  "launch": {
+    "argv": [
+      "kiro-cli"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": { "args": ["--trust-tools=fs_read"] },
+    "balanced": null,
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compact",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/chat",
+      "text": "Switch or start a conversation."
+    },
+    {
+      "name": "/context",
+      "text": "Show context files and use."
+    },
+    {
+      "name": "/model",
+      "text": "Choose the model."
+    },
+    {
+      "name": "/plan",
+      "text": "Plan before changing files."
+    },
+    {
+      "name": "/tools",
+      "text": "Show and trust tools."
+    },
+    {
+      "name": "/help",
+      "text": "Show Kiro's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.kiro/prompts",
+    ".kiro/prompts"
+  ],
+  "instructionFile": "AGENTS.md",
+  "notes": [
+    "Runs on your computer or server in this version."
+  ]
+}

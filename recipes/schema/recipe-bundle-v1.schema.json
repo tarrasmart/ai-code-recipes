@@ -1,0 +1,524 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code.tarrasmart.com/schema/recipe-bundle-v1.schema.json",
+  "title": "Tarrasmart AI Code recipe bundle, schemaVersion 1",
+  "description": "The root is the bundle document; $defs.agentRecipe is one recipe file in recipes/agents/. Recipes are data, never code: every command is an argument array or a pinned vendor source. Readers ignore unknown fields (additive changes stay inside a schema major); this file refuses them so a typo in a source never reaches a bundle. Signatures carry no expiry, so a bundle has no expiresAt.",
+  "type": "object",
+  "required": ["schemaVersion", "bundleVersion", "createdAt", "publisher", "config", "recipes", "changes"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "bundleVersion": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "createdAt": { "$ref": "#/$defs/unixMs" },
+    "publisher": { "type": "string", "minLength": 1, "maxLength": 40 },
+    "config": { "$ref": "#/$defs/config" },
+    "recipes": { "type": "array", "minItems": 1, "maxItems": 200, "items": { "$ref": "#/$defs/agentRecipe" } },
+    "changes": { "type": "array", "maxItems": 100, "items": { "$ref": "#/$defs/change" } }
+  },
+  "$defs": {
+    "unixMs": { "type": "integer", "minimum": 1700000000000, "maximum": 4102444800000 },
+    "https": { "type": "string", "pattern": "^https://[^\\s]+$", "maxLength": 300 },
+    "homePath": {
+      "description": "A home-relative path: starts with ~/, no '..' segment, no placeholder.",
+      "type": "string",
+      "pattern": "^~/(?!.*(^|/)\\.\\.(/|$))[^\\s{}]+$",
+      "maxLength": 300
+    },
+    "version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*(-[0-9A-Za-z.]+)?$", "maxLength": 40 },
+    "sha256Hex": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "argv": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": { "type": "string", "minLength": 1, "maxLength": 1024 }
+    },
+    "args": { "type": "array", "maxItems": 32, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+    "env": {
+      "type": "object",
+      "maxProperties": 32,
+      "propertyNames": { "pattern": "^[A-Za-z_][A-Za-z0-9_]{0,127}$" },
+      "additionalProperties": { "type": "string", "maxLength": 1024 }
+    },
+    "pattern": {
+      "description": "An RE2 regular expression: at most 512 characters; no back-reference, lookaround or possessive form.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "display": {
+      "description": "The exact command or action the user sees before anything runs, at most 4 KB.",
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "platform": { "enum": ["android-arm64", "linux-x64", "linux-arm64", "macos"] },
+    "config": {
+      "description": "Signed config. Every absent key keeps the value built into the APK; a lever may only subtract or inform.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "apiBase": { "$ref": "#/$defs/https" },
+        "minApp": { "type": "integer", "minimum": 1 },
+        "minLink": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+        "link": { "enum": ["on", "off"] }
+      }
+    },
+    "change": {
+      "type": "object",
+      "required": ["recipe", "kind", "text"],
+      "additionalProperties": false,
+      "properties": {
+        "recipe": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
+        "kind": { "enum": ["new", "update", "tier", "note", "blocked", "removed"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 160 }
+      }
+    },
+    "agentRecipe": {
+      "type": "object",
+      "required": [
+        "id", "kind", "schemaVersion", "name", "publisher", "tier", "licence", "runClass", "runtimeClass",
+        "memoryClass", "memoryMb", "diskMb", "requirements", "versions", "uninstall", "health", "updateOff", "signIn",
+        "launch"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
+        "kind": { "const": "agent" },
+        "schemaVersion": { "const": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "publisher": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "monogram": {
+          "description": "The agent's monogram tile letters: one capital, optionally one more letter or digit; unique in the bundle.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Za-z0-9]?$"
+        },
+        "tier": { "enum": ["verified", "community", "experimental"] },
+        "licence": {
+          "type": "object",
+          "required": ["name", "url"],
+          "additionalProperties": false,
+          "properties": { "name": { "type": "string", "minLength": 1, "maxLength": 40 }, "url": { "$ref": "#/$defs/https" } }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "terms": { "$ref": "#/$defs/https" },
+            "privacy": { "$ref": "#/$defs/https" },
+            "prices": { "$ref": "#/$defs/https" },
+            "usage": { "$ref": "#/$defs/https" }
+          }
+        },
+        "providers": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 40 } },
+        "runClass": {
+          "description": "Where the agent runs in the Play build.",
+          "enum": ["local_module", "local_interpreted", "via_host"]
+        },
+        "module": {
+          "description": "The Play on-demand feature module that carries the vendor binary (runClass local_module only).",
+          "type": "string",
+          "pattern": "^pack-[a-z0-9-]{1,32}$"
+        },
+        "runtimeClass": { "enum": ["bun", "node", "python", "native"] },
+        "memoryClass": { "enum": ["light", "heavy"] },
+        "memoryMb": { "type": "integer", "minimum": 1, "maximum": 65536 },
+        "diskMb": { "type": "integer", "minimum": 1, "maximum": 65536 },
+        "requirements": {
+          "type": "object",
+          "required": ["minCapacityClass", "needsGit", "checks"],
+          "additionalProperties": false,
+          "properties": {
+            "minCapacityClass": { "enum": ["C1", "C2", "C3", "C4"] },
+            "minSdk": { "type": "integer", "minimum": 29, "maximum": 99 },
+            "needsGit": { "type": "boolean" },
+            "checks": {
+              "description": "Device conditions under which the agent is Not supported; page_16k: fails on 16 KB page phones.",
+              "type": "array",
+              "maxItems": 4,
+              "uniqueItems": true,
+              "items": { "enum": ["va39", "lse_atomics", "dotprod", "page_16k"] }
+            }
+          }
+        },
+        "toolchains": {
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" }
+        },
+        "versions": {
+          "type": "object",
+          "required": ["knownGood", "blocked"],
+          "additionalProperties": false,
+          "properties": {
+            "pinnable": {
+              "description": "False when the vendor offers no version pin; roll back and Install another version are then not offered. Absent reads as true.",
+              "type": "boolean"
+            },
+            "knownGood": { "type": "array", "minItems": 1, "maxItems": 20, "items": { "$ref": "#/$defs/knownGood" } },
+            "blocked": { "type": "array", "maxItems": 50, "items": { "$ref": "#/$defs/blocked" } }
+          }
+        },
+        "uninstall": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/platform" },
+          "additionalProperties": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/uninstallStep" } }
+        },
+        "health": {
+          "type": "object",
+          "required": ["argv", "versionPattern"],
+          "additionalProperties": false,
+          "properties": {
+            "argv": { "$ref": "#/$defs/argv" },
+            "versionPattern": { "$ref": "#/$defs/pattern" },
+            "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 30000 }
+          }
+        },
+        "updateOff": {
+          "type": "object",
+          "required": ["display"],
+          "additionalProperties": false,
+          "properties": {
+            "env": { "allOf": [{ "$ref": "#/$defs/env" }, { "maxProperties": 8 }] },
+            "args": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+            "settings": { "$ref": "#/$defs/settingsFile" },
+            "display": { "type": "string", "minLength": 1, "maxLength": 80 }
+          }
+        },
+        "signIn": {
+          "type": "object",
+          "required": ["methods"],
+          "additionalProperties": false,
+          "properties": {
+            "methods": { "type": "array", "minItems": 1, "maxItems": 6, "items": { "$ref": "#/$defs/signInMethod" } },
+            "status": {
+              "type": "object",
+              "required": ["argv", "signedIn", "signedOut"],
+              "additionalProperties": false,
+              "properties": {
+                "argv": { "$ref": "#/$defs/argv" },
+                "signedIn": { "$ref": "#/$defs/pattern" },
+                "signedOut": { "$ref": "#/$defs/pattern" }
+              }
+            },
+            "signOut": {
+              "type": "object",
+              "required": ["argv"],
+              "additionalProperties": false,
+              "properties": { "argv": { "$ref": "#/$defs/argv" } }
+            },
+            "errorPatterns": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/pattern" } },
+            "credentialPaths": { "type": "array", "maxItems": 16, "items": { "$ref": "#/$defs/homePath" } },
+            "callbackPorts": {
+              "type": "array",
+              "maxItems": 4,
+              "items": { "type": "integer", "minimum": 1024, "maximum": 65535 }
+            }
+          }
+        },
+        "launch": {
+          "type": "object",
+          "required": ["argv"],
+          "additionalProperties": false,
+          "properties": {
+            "argv": { "$ref": "#/$defs/argv" },
+            "env": { "$ref": "#/$defs/env" },
+            "args": { "$ref": "#/$defs/args" }
+          }
+        },
+        "instructionFile": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,40}$" },
+        "notes": { "type": "array", "maxItems": 3, "items": { "type": "string", "minLength": 1, "maxLength": 100 } },
+        "profiles": {
+          "description": "Each profile is the agent's own settings for it, or null when the agent cannot express it.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "cautious": { "$ref": "#/$defs/profile" },
+            "balanced": { "$ref": "#/$defs/profile" },
+            "autonomous": { "$ref": "#/$defs/profile" },
+            "failurePattern": { "$ref": "#/$defs/pattern" }
+          }
+        },
+        "guardCoverage": {
+          "description": "Autonomous needs all_tools.",
+          "enum": ["all_tools", "asked_only", "none"]
+        },
+        "terminal": {
+          "description": "The composer's keys (at most 8 bytes each) and the mention format.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "submitKey": { "type": "string", "minLength": 1, "maxLength": 8 },
+            "interruptKey": { "type": "string", "minLength": 1, "maxLength": 8 },
+            "promptPatterns": { "type": "array", "maxItems": 8, "items": { "$ref": "#/$defs/pattern" } },
+            "pastePromptPattern": { "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/pattern" }] },
+            "mention": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "\\{path\\}" }
+          }
+        },
+        "slashCommands": {
+          "description": "The agent's documented commands.",
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "required": ["name", "text"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string", "pattern": "^/[A-Za-z0-9][A-Za-z0-9:_.-]{0,38}$" },
+              "text": { "type": "string", "minLength": 1, "maxLength": 80 }
+            }
+          }
+        },
+        "userCommandFolders": {
+          "description": "The agent's own command and skill folders, ~/ or project-relative, no ..",
+          "type": "array",
+          "maxItems": 8,
+          "items": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^(~/)?[^/~{}\\s][^{}\\s]*$" }
+        },
+        "projectSettingsPaths": {
+          "description": "Further project-relative files, and folders ending with /, where the agent reads settings that run commands; the trust scan reads them. No ~, no leading /, no .. or empty part.",
+          "type": "array",
+          "maxItems": 16,
+          "items": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^/~{}\\s\\\\][^{}\\s\\\\]*$" }
+        }
+      }
+    },
+    "profile": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "args": { "$ref": "#/$defs/args" },
+        "env": { "$ref": "#/$defs/env" },
+        "settings": { "$ref": "#/$defs/settingsFile" }
+      }
+    },
+    "knownGood": {
+      "type": "object",
+      "required": ["version", "install"],
+      "additionalProperties": false,
+      "properties": {
+        "version": { "$ref": "#/$defs/version" },
+        "testedAt": { "$ref": "#/$defs/unixMs" },
+        "releaseNotes": { "description": "The vendor's notes for this version (\"What changed\").", "$ref": "#/$defs/https" },
+        "resume": {
+          "description": "The agent's own resume for this version, proven on a device. argv names {resumeRef} once and needs refPattern; latestArgv continues the latest in the folder.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "argv": { "$ref": "#/$defs/argv" },
+            "latestArgv": { "$ref": "#/$defs/argv" },
+            "refPattern": { "$ref": "#/$defs/pattern" },
+            "failurePattern": { "$ref": "#/$defs/pattern" }
+          }
+        },
+        "install": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/platform" },
+          "additionalProperties": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "$ref": "#/$defs/installStep" } }
+        }
+      }
+    },
+    "blocked": {
+      "type": "object",
+      "required": ["range", "reason"],
+      "additionalProperties": false,
+      "properties": {
+        "range": {
+          "description": "One or two comparators separated by a space.",
+          "type": "string",
+          "pattern": "^(<|<=|>|>=|=)[0-9]+(\\.[0-9]+)*(-[0-9A-Za-z.]+)?( (<|<=|>|>=|=)[0-9]+(\\.[0-9]+)*(-[0-9A-Za-z.]+)?)?$"
+        },
+        "reason": { "type": "string", "minLength": 1, "maxLength": 120 }
+      }
+    },
+    "settingsFile": {
+      "description": "A managed-block template (files[]): the profile writer sets it, with a backup first.",
+      "type": "object",
+      "required": ["target", "path", "format", "content"],
+      "additionalProperties": false,
+      "properties": {
+        "target": { "enum": ["managed_block", "session_file", "managed_settings"] },
+        "path": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "format": { "enum": ["json", "toml", "text"] },
+        "content": {}
+      }
+    },
+    "signInMethod": {
+      "type": "object",
+      "required": ["kind", "subscription"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["browser", "device_code", "api_key", "key_file"] },
+        "subscription": { "type": "boolean" },
+        "argv": { "$ref": "#/$defs/argv" }
+      }
+    },
+    "packages": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 32,
+      "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9.+_@/-]*(=[A-Za-z0-9.+~:_-]+)?$", "maxLength": 200 }
+    },
+    "repo": {
+      "type": "object",
+      "required": ["url", "keyUrl", "keyFingerprint"],
+      "additionalProperties": false,
+      "properties": {
+        "url": { "$ref": "#/$defs/https" },
+        "suite": { "type": "string", "maxLength": 60 },
+        "components": { "type": "array", "maxItems": 8, "items": { "type": "string", "maxLength": 60 } },
+        "keyUrl": { "$ref": "#/$defs/https" },
+        "keyFingerprint": { "type": "string", "pattern": "^[0-9A-F]{40}$" }
+      }
+    },
+    "installStep": {
+      "description": "Step kinds with parameters; there is no free-form shell step.",
+      "oneOf": [
+        {
+          "description": "The vendor binary from AI Code's Play on-demand feature module (runClass local_module, android-arm64 only).",
+          "type": "object",
+          "required": ["kind", "display", "module"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "module" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "const": false },
+            "module": { "type": "string", "pattern": "^pack-[a-z0-9-]{1,32}$" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "url", "sha256", "extract", "binary", "dest"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "archive" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "url": { "$ref": "#/$defs/https" },
+            "sha256": { "$ref": "#/$defs/sha256Hex" },
+            "extract": { "enum": ["tar.gz", "tar.xz", "zip", "none"] },
+            "binary": { "type": "string", "minLength": 1, "maxLength": 200 },
+            "dest": { "$ref": "#/$defs/homePath" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "url", "sha256", "shell"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "script" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "url": { "$ref": "#/$defs/https" },
+            "sha256": { "$ref": "#/$defs/sha256Hex" },
+            "shell": { "enum": ["sh", "bash"] },
+            "args": { "type": "array", "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 1024 } },
+            "env": { "allOf": [{ "$ref": "#/$defs/env" }, { "maxProperties": 8 }] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "package", "version", "integrity"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "npm" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "package": { "type": "string", "pattern": "^(@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$", "maxLength": 214 },
+            "version": { "$ref": "#/$defs/version" },
+            "integrity": { "type": "string", "pattern": "^sha512-[A-Za-z0-9+/]{86}==$" },
+            "lockfile": {
+              "type": "object",
+              "required": ["url", "sha256"],
+              "additionalProperties": false,
+              "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256Hex" } }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "package", "version", "hashes"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "uv" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "package": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$", "maxLength": 100 },
+            "version": { "$ref": "#/$defs/version" },
+            "hashes": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 16,
+              "items": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            },
+            "python": { "type": "string", "pattern": "^3\\.[0-9]{1,2}$" },
+            "with": { "type": "array", "maxItems": 8, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" } },
+            "env": { "allOf": [{ "$ref": "#/$defs/env" }, { "maxProperties": 8 }] }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "packages"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["apt", "dnf", "apk", "brew"] },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "packages": { "$ref": "#/$defs/packages" },
+            "repo": { "$ref": "#/$defs/repo" }
+          }
+        }
+      ]
+    },
+    "uninstallStep": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["kind", "display", "module"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "module_uninstall" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "const": false },
+            "module": { "type": "string", "pattern": "^pack-[a-z0-9-]{1,32}$" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "paths"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "remove" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "paths": { "type": "array", "minItems": 1, "maxItems": 16, "items": { "$ref": "#/$defs/homePath" } }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "package"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "enum": ["npm_uninstall", "uv_uninstall"] },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "package": { "type": "string", "pattern": "^(@[a-z0-9-~][a-z0-9-._~]*/)?[A-Za-z0-9-~][A-Za-z0-9-._~]*$", "maxLength": 214 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["kind", "display", "packages"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "apt_remove" },
+            "display": { "$ref": "#/$defs/display" },
+            "root": { "type": "boolean" },
+            "packages": { "$ref": "#/$defs/packages" }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://code.tarrasmart.com/schema/matrix-result-v1.schema.json",
+  "title": "Tarrasmart AI Code compatibility matrix result, v1",
+  "description": "One lab run of one agent version: recipes/matrix/<agent>/<version>.json. Steps are the twelve of the compatibility document; the verdict is null while a blocking step has not run. No user content, no account names.",
+  "type": "object",
+  "required": ["v", "agent", "version", "date", "appVersion", "baseVersion", "devices", "steps", "verdict", "notes"],
+  "additionalProperties": false,
+  "properties": {
+    "v": { "const": 1 },
+    "agent": { "type": "string", "pattern": "^[a-z][a-z0-9-]{1,31}$" },
+    "version": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)*(-[0-9A-Za-z.]+)?$", "maxLength": 40 },
+    "date": { "type": "string", "pattern": "^20[0-9]{2}-[01][0-9]-[0-3][0-9]$" },
+    "appVersion": { "type": "string", "minLength": 1, "maxLength": 60 },
+    "baseVersion": { "type": "string", "pattern": "^13\\.[0-9]{8}\\.[0-9]+$" },
+    "devices": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "required": ["model", "android", "abi", "ramGb", "pageSizeKb", "capacityClass"],
+        "additionalProperties": false,
+        "properties": {
+          "model": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "android": { "type": "string", "minLength": 1, "maxLength": 40 },
+          "abi": { "enum": ["arm64-v8a", "x86_64"] },
+          "ramGb": { "type": "integer", "minimum": 1, "maximum": 64 },
+          "pageSizeKb": { "enum": [4, 16] },
+          "capacityClass": { "enum": ["C1", "C2", "C3", "C4", null] }
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 12,
+      "maxItems": 12,
+      "items": {
+        "type": "object",
+        "required": ["step", "name", "result", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "step": { "type": "integer", "minimum": 1, "maximum": 12 },
+          "name": {
+            "enum": [
+              "install", "start", "update_off", "sign_in", "interactive_turn", "mobile_layer", "profiles_and_guard",
+              "save_point", "resume", "device_tools", "memory", "survival"
+            ]
+          },
+          "result": { "enum": ["pass", "fail", "partial", "not_run"] },
+          "evidence": { "type": "string", "maxLength": 600 }
+        }
+      }
+    },
+    "checks": {
+      "description": "Checks outside the twelve steps, such as the static 16 KB check.",
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "type": "object",
+        "required": ["name", "result", "evidence"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,39}$" },
+          "result": { "enum": ["pass", "fail", "partial", "not_run"] },
+          "evidence": { "type": "string", "maxLength": 600 }
+        }
+      }
+    },
+    "verdict": { "enum": ["pass", "pass_with_notes", "fail", "blocked", null] },
+    "notes": { "type": "array", "maxItems": 8, "items": { "type": "string", "minLength": 1, "maxLength": 300 } }
+  }
+}

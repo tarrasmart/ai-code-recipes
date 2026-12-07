@@ -1,0 +1,210 @@
+{
+  "id": "qwen",
+  "kind": "agent",
+  "schemaVersion": 1,
+  "name": "Qwen Code",
+  "publisher": "Qwen Team, Alibaba",
+  "monogram": "Qw",
+  "tier": "community",
+  "licence": {
+    "name": "Apache-2.0",
+    "url": "https://github.com/QwenLM/qwen-code/blob/v0.28.3/LICENSE"
+  },
+  "links": {
+    "terms": "https://qwen.ai/termsservice",
+    "privacy": "https://qwen.ai/privacypolicy"
+  },
+  "providers": [
+    "Qwen",
+    "Alibaba Cloud"
+  ],
+  "runClass": "via_host",
+  "runtimeClass": "node",
+  "memoryClass": "light",
+  "memoryMb": 400,
+  "diskMb": 155,
+  "requirements": {
+    "minCapacityClass": "C1",
+    "needsGit": false,
+    "checks": []
+  },
+  "toolchains": [],
+  "versions": {
+    "knownGood": [
+      {
+        "version": "0.28.3",
+        "install": {
+          "linux-x64": [
+            {
+              "kind": "npm",
+              "package": "@qwen-code/qwen-code",
+              "version": "0.28.3",
+              "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+            }
+          ],
+          "linux-arm64": [
+            {
+              "kind": "npm",
+              "package": "@qwen-code/qwen-code",
+              "version": "0.28.3",
+              "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+            }
+          ],
+          "macos": [
+            {
+              "kind": "npm",
+              "package": "@qwen-code/qwen-code",
+              "version": "0.28.3",
+              "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+            }
+          ]
+        },
+        "releaseNotes": "https://github.com/QwenLM/qwen-code/releases/tag/v0.28.3",
+        "resume": {
+          "latestArgv": [
+            "qwen",
+            "--continue"
+          ]
+        }
+      }
+    ],
+    "blocked": []
+  },
+  "uninstall": {
+    "linux-x64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@qwen-code/qwen-code",
+        "display": "npm uninstall -g @qwen-code/qwen-code"
+      }
+    ],
+    "linux-arm64": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@qwen-code/qwen-code",
+        "display": "npm uninstall -g @qwen-code/qwen-code"
+      }
+    ],
+    "macos": [
+      {
+        "kind": "npm_uninstall",
+        "package": "@qwen-code/qwen-code",
+        "display": "npm uninstall -g @qwen-code/qwen-code"
+      }
+    ]
+  },
+  "health": {
+    "argv": [
+      "qwen",
+      "--version"
+    ],
+    "versionPattern": "([0-9]+\\.[0-9]+\\.[0-9]+(?:-[0-9A-Za-z.]+)?)",
+    "timeoutMs": 15000
+  },
+  "updateOff": {
+    "settings": {
+      "target": "managed_block",
+      "path": "~/.qwen/settings.json",
+      "format": "json",
+      "content": {
+        "general": {
+          "enableAutoUpdate": false
+        }
+      }
+    },
+    "display": "Auto-update off (general.enableAutoUpdate: false)"
+  },
+  "signIn": {
+    "methods": [
+      {
+        "kind": "browser",
+        "subscription": true,
+        "argv": [
+          "qwen"
+        ]
+      },
+      {
+        "kind": "api_key",
+        "subscription": false
+      }
+    ],
+    "credentialPaths": [
+      "~/.qwen/oauth_creds.json"
+    ]
+  },
+  "launch": {
+    "argv": [
+      "qwen"
+    ],
+    "env": {},
+    "args": []
+  },
+  "profiles": {
+    "cautious": {
+      "args": [
+        "--approval-mode",
+        "default"
+      ]
+    },
+    "balanced": {
+      "args": [
+        "--approval-mode",
+        "auto-edit"
+      ]
+    },
+    "autonomous": null
+  },
+  "guardCoverage": "none",
+  "terminal": {
+    "submitKey": "\r",
+    "interruptKey": "\u0003",
+    "mention": "@{path}"
+  },
+  "slashCommands": [
+    {
+      "name": "/compress",
+      "text": "Summarise the conversation to save context."
+    },
+    {
+      "name": "/clear",
+      "text": "Start a new conversation."
+    },
+    {
+      "name": "/init",
+      "text": "Write a QWEN.md for this project."
+    },
+    {
+      "name": "/resume",
+      "text": "Open an earlier conversation."
+    },
+    {
+      "name": "/model",
+      "text": "Choose the model."
+    },
+    {
+      "name": "/approval-mode",
+      "text": "Choose when Qwen Code asks."
+    },
+    {
+      "name": "/auth",
+      "text": "Change the sign-in method."
+    },
+    {
+      "name": "/help",
+      "text": "Show Qwen Code's commands."
+    }
+  ],
+  "userCommandFolders": [
+    "~/.qwen/commands",
+    ".qwen/commands",
+    "~/.qwen/skills",
+    ".qwen/skills"
+  ],
+  "instructionFile": "QWEN.md",
+  "notes": [
+    "Runs on your computer or server in this version."
+  ]
+}
