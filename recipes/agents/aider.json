@@ -29,7 +29,11 @@
               "hashes": ["sha256:64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e"],
               "python": "3.12",
               "with": ["pip"],
-              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2"
+              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/aider/0.86.2/requirements.txt",
+                "sha256": "791ed6713e8e772df0e6cfd920e133cd91aac74086d11daf9b205198f724771a"
+              }
             }
           ],
           "linux-arm64": [
@@ -40,7 +44,11 @@
               "hashes": ["sha256:64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e"],
               "python": "3.12",
               "with": ["pip"],
-              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2"
+              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/aider/0.86.2/requirements.txt",
+                "sha256": "791ed6713e8e772df0e6cfd920e133cd91aac74086d11daf9b205198f724771a"
+              }
             }
           ],
           "macos": [
@@ -51,7 +59,11 @@
               "hashes": ["sha256:64f6a0c66c9f4633ad9f479bca3e64ebcba02b9da03c6b604b74a44736b2416e"],
               "python": "3.12",
               "with": ["pip"],
-              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2"
+              "display": "uv tool install --force --python python3.12 --with pip aider-chat==0.86.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/aider/0.86.2/requirements.txt",
+                "sha256": "791ed6713e8e772df0e6cfd920e133cd91aac74086d11daf9b205198f724771a"
+              }
             }
           ]
         }

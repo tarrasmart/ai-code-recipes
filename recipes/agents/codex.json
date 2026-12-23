@@ -109,7 +109,7 @@
     "credentialPaths": ["~/.codex/auth.json"],
     "callbackPorts": [1455]
   },
-  "launch": { "argv": ["codex"], "env": {}, "args": [] },
+  "launch": { "argv": ["codex"], "env": {}, "args": ["--no-daemon"] },
   "profiles": {
     "cautious": { "args": ["-a", "on-request", "-c", "approval_policy=\"on-request\"", "-c", "approvals_reviewer=\"user\"", "--sandbox", "danger-full-access"] },
     "balanced": { "args": ["-a", "on-request", "-c", "approval_policy=\"on-request\"", "-c", "approvals_reviewer=\"user\"", "--sandbox", "danger-full-access"] },

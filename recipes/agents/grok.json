@@ -35,7 +35,11 @@
               "package": "@xai-official/grok",
               "version": "1.0.92",
               "integrity": "sha512-tLFJjet/By28ylFusdhM+KXA5wlWxYBkhptW6sUbnuPicmROj23f57IIeWULK+VlKIA0pARkI4GKfdjwB1ol3w==",
-              "display": "npm install -g @xai-official/grok@1.0.92"
+              "display": "npm install -g @xai-official/grok@1.0.92",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/grok/1.0.92/package-lock.json",
+                "sha256": "ac656d28d04417f6450901ccdb974c13739935a08f0723692f09348c235dc8d2"
+              }
             }
           ],
           "linux-arm64": [
@@ -44,7 +48,11 @@
               "package": "@xai-official/grok",
               "version": "1.0.92",
               "integrity": "sha512-tLFJjet/By28ylFusdhM+KXA5wlWxYBkhptW6sUbnuPicmROj23f57IIeWULK+VlKIA0pARkI4GKfdjwB1ol3w==",
-              "display": "npm install -g @xai-official/grok@1.0.92"
+              "display": "npm install -g @xai-official/grok@1.0.92",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/grok/1.0.92/package-lock.json",
+                "sha256": "ac656d28d04417f6450901ccdb974c13739935a08f0723692f09348c235dc8d2"
+              }
             }
           ],
           "macos": [
@@ -53,7 +61,11 @@
               "package": "@xai-official/grok",
               "version": "1.0.92",
               "integrity": "sha512-tLFJjet/By28ylFusdhM+KXA5wlWxYBkhptW6sUbnuPicmROj23f57IIeWULK+VlKIA0pARkI4GKfdjwB1ol3w==",
-              "display": "npm install -g @xai-official/grok@1.0.92"
+              "display": "npm install -g @xai-official/grok@1.0.92",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/grok/1.0.92/package-lock.json",
+                "sha256": "ac656d28d04417f6450901ccdb974c13739935a08f0723692f09348c235dc8d2"
+              }
             }
           ]
         },

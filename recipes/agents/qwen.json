@@ -40,7 +40,11 @@
               "package": "@qwen-code/qwen-code",
               "version": "0.28.3",
               "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
-              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/qwen/0.28.3/package-lock.json",
+                "sha256": "45d5ffa774bee5193de7726e422fc1feabc111252e359650f7d29e352d97df50"
+              }
             }
           ],
           "linux-arm64": [
@@ -49,7 +53,11 @@
               "package": "@qwen-code/qwen-code",
               "version": "0.28.3",
               "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
-              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/qwen/0.28.3/package-lock.json",
+                "sha256": "45d5ffa774bee5193de7726e422fc1feabc111252e359650f7d29e352d97df50"
+              }
             }
           ],
           "macos": [
@@ -58,7 +66,11 @@
               "package": "@qwen-code/qwen-code",
               "version": "0.28.3",
               "integrity": "sha512-bwUKlHuTeNivzGSbSp+vC9htRtsrLPYzikrAlnex391CLBHr8uvUOq+t1Nh1IO8NgjBr3rmpSNnnF5gLTHdJlg==",
-              "display": "npm install -g @qwen-code/qwen-code@0.28.3"
+              "display": "npm install -g @qwen-code/qwen-code@0.28.3",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/qwen/0.28.3/package-lock.json",
+                "sha256": "45d5ffa774bee5193de7726e422fc1feabc111252e359650f7d29e352d97df50"
+              }
             }
           ]
         },

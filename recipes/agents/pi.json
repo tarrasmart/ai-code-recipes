@@ -40,7 +40,11 @@
               "package": "@earendil-works/pi-coding-agent",
               "version": "1.6.0",
               "integrity": "sha512-zX1BVEsshx7A2MRuQ6jfr3RJGWw4Wn+vLq5ZfmlvS1RskhRmByaSZVXH/zcwRrWHO7qPgs98pNCbPOEti/t0fQ==",
-              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0"
+              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/pi/1.6.0/package-lock.json",
+                "sha256": "68317186fb032d6dced1e952216fa35a9adcbda2c24b47e1b4a23b3bf674a1e3"
+              }
             }
           ],
           "linux-arm64": [
@@ -49,7 +53,11 @@
               "package": "@earendil-works/pi-coding-agent",
               "version": "1.6.0",
               "integrity": "sha512-zX1BVEsshx7A2MRuQ6jfr3RJGWw4Wn+vLq5ZfmlvS1RskhRmByaSZVXH/zcwRrWHO7qPgs98pNCbPOEti/t0fQ==",
-              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0"
+              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/pi/1.6.0/package-lock.json",
+                "sha256": "68317186fb032d6dced1e952216fa35a9adcbda2c24b47e1b4a23b3bf674a1e3"
+              }
             }
           ],
           "macos": [
@@ -58,7 +66,11 @@
               "package": "@earendil-works/pi-coding-agent",
               "version": "1.6.0",
               "integrity": "sha512-zX1BVEsshx7A2MRuQ6jfr3RJGWw4Wn+vLq5ZfmlvS1RskhRmByaSZVXH/zcwRrWHO7qPgs98pNCbPOEti/t0fQ==",
-              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0"
+              "display": "npm install -g @earendil-works/pi-coding-agent@1.6.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/pi/1.6.0/package-lock.json",
+                "sha256": "68317186fb032d6dced1e952216fa35a9adcbda2c24b47e1b4a23b3bf674a1e3"
+              }
             }
           ]
         },

@@ -40,7 +40,11 @@
               "package": "droid",
               "version": "1.17.0",
               "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
-              "display": "npm install -g droid@1.17.0"
+              "display": "npm install -g droid@1.17.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/droid/1.17.0/package-lock.json",
+                "sha256": "c7ebb42fbae492a32dbbe05bf667928006aab926182cbd91b1a5722770eebd8a"
+              }
             }
           ],
           "linux-arm64": [
@@ -49,7 +53,11 @@
               "package": "droid",
               "version": "1.17.0",
               "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
-              "display": "npm install -g droid@1.17.0"
+              "display": "npm install -g droid@1.17.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/droid/1.17.0/package-lock.json",
+                "sha256": "c7ebb42fbae492a32dbbe05bf667928006aab926182cbd91b1a5722770eebd8a"
+              }
             }
           ],
           "macos": [
@@ -58,7 +66,11 @@
               "package": "droid",
               "version": "1.17.0",
               "integrity": "sha512-Cm4McHQckI8dRyuOsXECOb1GLZH1MnqVUEsfxyWHuVxWCjaReJQczdLjj+Ewyx7fVxliEQLsp5kwYK9xMujCyg==",
-              "display": "npm install -g droid@1.17.0"
+              "display": "npm install -g droid@1.17.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/droid/1.17.0/package-lock.json",
+                "sha256": "c7ebb42fbae492a32dbbe05bf667928006aab926182cbd91b1a5722770eebd8a"
+              }
             }
           ]
         },

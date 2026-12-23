@@ -63,7 +63,11 @@
               "package": "@charmland/crush",
               "version": "0.102.0",
               "integrity": "sha512-skvwLRbIpgEwrfnf9duR1nAreSiEagX21it4PFz+mh12M7D62GRD52UFJ8kAxxhefXyt9dtH/qIJg4jo71kUsg==",
-              "display": "npm install -g @charmland/crush@0.102.0"
+              "display": "npm install -g @charmland/crush@0.102.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/crush/0.102.0/package-lock.json",
+                "sha256": "9017c96de9f2f4b86fe1e1b0fe31608b70fc0cfdce2f83259dfe6278119f21ab"
+              }
             }
           ]
         },

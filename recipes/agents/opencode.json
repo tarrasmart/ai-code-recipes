@@ -36,7 +36,11 @@
               "package": "opencode-ai",
               "version": "1.19.6",
               "integrity": "sha512-x0yTvlq3Cyhp3z1IhsNlktLa9M/FSbpMWiDlcGljKMTlBKdHM/um/03JedJa71N2yNlHkOvOPI0H4tbyXuuGwA==",
-              "display": "npm install -g opencode-ai@1.19.6"
+              "display": "npm install -g opencode-ai@1.19.6",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/opencode/1.19.6/package-lock.json",
+                "sha256": "9001d7a344207ca3eb1a006b7c80eab41b8fbcf209e540eebd56a723db4465d1"
+              }
             }
           ],
           "linux-arm64": [
@@ -45,7 +49,11 @@
               "package": "opencode-ai",
               "version": "1.19.6",
               "integrity": "sha512-x0yTvlq3Cyhp3z1IhsNlktLa9M/FSbpMWiDlcGljKMTlBKdHM/um/03JedJa71N2yNlHkOvOPI0H4tbyXuuGwA==",
-              "display": "npm install -g opencode-ai@1.19.6"
+              "display": "npm install -g opencode-ai@1.19.6",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/opencode/1.19.6/package-lock.json",
+                "sha256": "9001d7a344207ca3eb1a006b7c80eab41b8fbcf209e540eebd56a723db4465d1"
+              }
             }
           ],
           "macos": [
@@ -54,7 +62,11 @@
               "package": "opencode-ai",
               "version": "1.19.6",
               "integrity": "sha512-x0yTvlq3Cyhp3z1IhsNlktLa9M/FSbpMWiDlcGljKMTlBKdHM/um/03JedJa71N2yNlHkOvOPI0H4tbyXuuGwA==",
-              "display": "npm install -g opencode-ai@1.19.6"
+              "display": "npm install -g opencode-ai@1.19.6",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/opencode/1.19.6/package-lock.json",
+                "sha256": "9001d7a344207ca3eb1a006b7c80eab41b8fbcf209e540eebd56a723db4465d1"
+              }
             }
           ]
         }
@@ -106,5 +118,9 @@
     { "name": "/help", "text": "Show OpenCode's commands." }
   ],
   "userCommandFolders": ["~/.config/opencode/command", ".opencode/command"],
-  "instructionFile": "AGENTS.md"
+  "instructionFile": "AGENTS.md",
+  "limitPatterns": [
+    "(?i)free[^a-z0-9]{0,3}(usage[^a-z0-9]{0,3})?(limit[^a-z0-9]{0,3}reached|exceeded)",
+    "(?i)(rate[ -]?limit|too many requests|\\b429\\b)[^\\[]{0,120}\\[retrying"
+  ]
 }

@@ -19,7 +19,7 @@ Class C1 to class C4 are capacity classes (section 3).
 | x86 phones with ARM translation | Not supported |
 | Phones without Play services | Local work runs. Link sign-in and Play purchases need Google services |
 | Phones that fail the exec self-test | The app shows "This phone couldn't start the Linux workspace." Hosts and Link remain |
-| Native code in the Play build | Runs only if it came from Play. Proot and helpers are in the app. The Debian base, Node 22, Python with `uv`, git and the base tools, and the permissively licensed agents are in Play on-demand feature modules. From vendors, only interpreted packages are installed (install scripts off, no prebuilt native add-on). `apt` installs only from the Play-delivered package set |
+| Native code in the Play build | What AI Code installs by itself comes from Play or is interpreted. Proot and helpers are in the app. The Debian base, Node 22, Python with `uv`, git and the base tools, and the permissively licensed agents are in Play on-demand feature modules. Agent installs from vendors are interpreted packages only (install scripts off), and an agent install in which a native file appears is removed. `apt` installs only from the Play-delivered package set. A project's own dependencies are the user's install: installed only when the user taps Install dependencies, with the exact command and its source shown first, npm with install scripts off. The Next.js, Expo, FastAPI and Flask templates download native packages from npm or PyPI when the user installs or builds (the SWC compiler, Expo's build tools, compiled wheels such as pydantic-core and MarkupSafe); the React (Vite), VitePress, Express and Node script templates download only JavaScript and WebAssembly |
 
 ---
 
@@ -69,12 +69,14 @@ The steps table is bundled data. A settings path not yet seen on a real device i
 ### 2.4 16 KB page devices
 
 1. Every release checks every `PT_LOAD` segment of every `.so` in the app bundle and in each feature module for 16 KB alignment.
-2. Every Verified agent that runs on the phone, Node 22 and Python with `uv` pass a full turn on a 16 KB boot before the tier is granted. Claude Code's runtime (Bun) and Antigravity CLI (`agy`, Go with TCMalloc) are also checked there, because both choose or assume the page size at build time.
+2. Our aim: every Verified agent that runs on the phone, Node 22 and Python with `uv` pass a full turn on a 16 KB boot. Claude Code's runtime (Bun) and Antigravity CLI (`agy`, Go with TCMalloc) are worth checking there, because both choose or assume the page size at build time. Only a run recorded in the public matrix counts as a result.
 3. An agent that fails on a 16 KB boot is marked "Not supported on this device" on 16 KB phones through its recipe (`requirements.checks` with `page_16k`), and its card offers a host.
 
-### 2.5 Coverage per release
+### 2.5 Coverage we aim for per release
 
-| Release | Cells covered |
+These are targets, not a record. The results we have recorded are in section 2 of the public compatibility page; a cell without a recorded result reads "Not tested" there.
+
+| Release | Cells we aim to cover |
 |---|---|
 | Recipe release (a Verified agent changed) | Class C2, class C3 and the 16 KB boot for each changed agent |
 | Base release | Class C2, class C3, the 16 KB boot and an emulator |
@@ -107,7 +109,7 @@ Project templates are tested in the workspace with Node.js 22 and the base's Pyt
 
 | Tier | Agents | What is tested | Card text |
 |---|---|---|---|
-| Verified | Codex CLI, Claude Code, OpenCode, Aider, GitHub Copilot CLI | Every pinned version, on the cells of section 2.5, before each recipe release | Tested version shown ("Tested 2.1.x") |
+| Verified | Codex CLI, Claude Code, OpenCode, Aider, GitHub Copilot CLI | Picked and supported by us: we test them on our own phones or hosts and fix them first when they break. Section 2.5 gives the cells we aim for; only results recorded in the public matrix are shown as results | The pinned version ("Pinned 2.1.x") |
 | Community | Gemini CLI (paid API key only since 18 Jun 2026), Muse Code (beta; needs its sandbox off), Crush, Goose, Qwen Code, Cline, Pi, Mistral Vibe, Kimi Code | Recipe schema, install command and a smoke start on the emulator when the recipe changes. Never a pinned-version test | "Not tested on this version. Best effort." |
 | Experimental | Antigravity CLI, Cursor CLI, Amp, Factory Droid, Kiro CLI, Grok Build | Recipe schema only, and device requirements (for example Antigravity CLI's 39-bit address and LSE atomics limits) | "Experimental: may not work on phones." |
 | Custom agent | User-supplied commands (Advanced) | Nothing. The user owns the trust decision | "Not checked by Tarrasmart" |
@@ -120,8 +122,8 @@ The run class is the recipe field `runClass`, shown on the agent card.
 
 | Run class | Meaning | Agents |
 |---|---|---|
-| Local from module | Native agent shipped unmodified, with its licence and notice, in a Play on-demand feature module. Updated only by an app release | Codex CLI (Apache-2.0), Goose (Apache-2.0), OpenCode (MIT; via host until its licence notice is in the module) |
-| Local interpreted | Pure JavaScript or Python package from the vendor's npm or PyPI, installed with `npm ci --ignore-scripts --omit=optional` (or `uv` with compiled wheels refused) from a recipe lockfile. After install it is scanned for ELF files, `*.node` and `*.so`, every lockfile package is checked present, and the install is refused and removed on any hit | Gemini CLI, Qwen Code, Cline, Pi, Mistral Vibe and Kimi Code only after their static audit passes (via host until then) |
+| Local from module | Native agent shipped unmodified, with its licence and notice, in a Play on-demand feature module. Updated only by an app release | Codex CLI (Apache-2.0), OpenCode (MIT). Goose runs on your computer or server (section 4) |
+| Local interpreted | Pure JavaScript or Python package from the vendor's npm or PyPI, installed with `npm ci --ignore-scripts --omit=optional` (or `uv` with compiled wheels refused) from a recipe lockfile. After install it is scanned for ELF files, `*.node` and `*.so`, every lockfile package is checked present, and the install is refused and removed on any hit | Gemini CLI, Qwen Code, Cline, Pi, Mistral Vibe and Kimi Code only after their static check passes (via host until then) |
 | Via host | Runs on a host or computer reached over SSH or Link. Never on the phone in the Play build | Claude Code (proprietary native binary), GitHub Copilot CLI (closed licence, native binary; local in lab builds), Aider (364 compiled Python files, about 537 MB; local in lab builds), Muse Code, Crush (FSL-1.1-MIT), Antigravity CLI, Cursor CLI, Amp, Factory Droid, Kiro CLI, Grok Build |
 | Custom agent | User-supplied commands. In the Play build only interpreted packages or a host | Custom (Advanced) |
 
@@ -134,7 +136,7 @@ Recipes of the Community and Experimental tiers. The last column is the result o
 | Gemini CLI | Community | 0.70.0 | Via host | npm | Yes | `general.enableAutoUpdate: false` | No native file with `--omit=optional` |
 | Muse Code | Community | 1.4.24-R9131.1 | Via host | Vendor script | No (`pinnable: false`) | `MUSE_NO_AUTO_UPDATE=1` | Native binary |
 | Crush | Community | 0.102.0 | Via host | Release archive (Linux), npm (macOS) | Yes | Never updates itself | Native binary (FSL-1.1-MIT) |
-| Goose | Community | 1.60.1 | Local from module (`pack-goose`) | Release archive (Linux), vendor script (macOS) | Yes | Never updates itself | Module |
+| Goose | Community | 1.60.1 | Via host | Release archive (Linux), vendor script (macOS) | Yes | Never updates itself | Native binary |
 | Qwen Code | Community | 0.28.3 | Via host | npm | Yes | `general.enableAutoUpdate: false` | Fails: `libopentui.so`, `rg`, `qwen-landlock-run` in the main package |
 | Cline | Community | 3.0.74 | Via host | npm | Yes | `CLINE_NO_AUTO_UPDATE=1` | Fails: the CLI is a native binary in an optional package |
 | Pi | Community | 1.6.0 | Via host | npm | Yes | `PI_SKIP_VERSION_CHECK=1` | Fails: `linux-platform-x11.node` in `pi-tui` |
@@ -199,7 +201,7 @@ Pass criteria for a Verified version: steps 1 to 9 and 11 pass on class C2 and c
 
 A version that fails stays out of the recipe, and users keep the last known-good. A harmful version is blocked through a signed bundle.
 
-### 6.3 Result files
+### 6.3 Run results
 
 Each lab run writes `recipes/matrix/<agent>/<version>.json`. The format is `recipes/schema/matrix-result-v1.schema.json`. A result holds no user content and no account names.
 
@@ -224,7 +226,7 @@ Each lab run writes `recipes/matrix/<agent>/<version>.json`. The format is `reci
 2. Check `devices`. A pass on a class C2 phone says nothing about class C1. A pass without a 16 KB device (`pageSizeKb: 16`) says nothing about 16 KB phones.
 3. Read `steps` for the detail. `partial` means part of the step worked, and `evidence` says what. `not_run` is never a pass.
 4. Read `notes` for limits the verdict hides, such as slowness on small phones.
-5. Results from users arrive through the issue template of the public repository. They are shown separately as "Reported by users" and never merged into Verified results.
+5. Results from users arrive as device reports in the GitHub Discussions of the public `ai-code-recipes` repository. They are shown separately as "Reported by users" and never merged into Verified results.
 6. The public matrix page and the repository README are rendered from these files. Every recipe release links its matrix diff in What's new.
 
 ---
@@ -252,6 +254,6 @@ What cannot work in the Linux workspace, and what to do instead.
 | Many programs at once on Android 12 and later | Shared process limit | The in-app guide to the child-process setting |
 | Claude Code and other native agents whose terms forbid redistribution, in the Play build | Play forbids running native code downloaded from outside Play | Run them on a host or a computer through Link |
 | `apt` from Debian mirrors, in the Play build | Same rule. `apt` installs only from the Play-delivered package set | A package from that set, or a host |
-| npm or PyPI packages with prebuilt native add-ons, in the Play build | Same rule. Installs run with scripts off | A pure JavaScript or Python alternative, or a host |
+| npm or PyPI packages with prebuilt native add-ons, as an agent in the Play build | Same rule. Agent installs run with scripts off and are removed if a native file appears. A project's own dependencies are the user's install, shown first: the Next.js, Expo, FastAPI and Flask templates download native packages | A pure JavaScript or Python alternative, or a host |
 
 Platform limits outside the workspace: Android may remove the permission to map app data as executable. Vendor sandboxes never run under PRoot. Agent sign-ins stay readable by workspace programs.

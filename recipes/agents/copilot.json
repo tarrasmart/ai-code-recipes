@@ -32,7 +32,11 @@
               "package": "@github/copilot",
               "version": "1.0.114",
               "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
-              "display": "npm install -g @github/copilot@1.0.114"
+              "display": "npm install -g @github/copilot@1.0.114",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/copilot/1.0.114/package-lock.json",
+                "sha256": "e2af4dc2265c297648d4b5d75303246edf88f971aab4b1cabc1af4f2ede6990a"
+              }
             }
           ],
           "linux-arm64": [
@@ -41,7 +45,11 @@
               "package": "@github/copilot",
               "version": "1.0.114",
               "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
-              "display": "npm install -g @github/copilot@1.0.114"
+              "display": "npm install -g @github/copilot@1.0.114",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/copilot/1.0.114/package-lock.json",
+                "sha256": "e2af4dc2265c297648d4b5d75303246edf88f971aab4b1cabc1af4f2ede6990a"
+              }
             }
           ],
           "macos": [
@@ -50,7 +58,11 @@
               "package": "@github/copilot",
               "version": "1.0.114",
               "integrity": "sha512-qhiUzWGAu3v9jRMU62YFpoI/x9/sQJbylUU2rNrKpTgJSw+jRX7eee0RKf/ZC/FfOPtuACpXWNBQrf08WhVEEw==",
-              "display": "npm install -g @github/copilot@1.0.114"
+              "display": "npm install -g @github/copilot@1.0.114",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/copilot/1.0.114/package-lock.json",
+                "sha256": "e2af4dc2265c297648d4b5d75303246edf88f971aab4b1cabc1af4f2ede6990a"
+              }
             }
           ]
         }

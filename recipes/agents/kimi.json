@@ -35,7 +35,11 @@
               "package": "@moonshot-ai/kimi-code",
               "version": "2.7.2",
               "integrity": "sha512-Eq7512ssQH632Tg7C1LIK10CykToqF2lpBdkFjJ1IjSV86fMjEHpwxuKoo6fjh5XpCbwtKwijB0hTTbyDRLM9w==",
-              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2"
+              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/kimi/2.7.2/package-lock.json",
+                "sha256": "7139599bb3a1de0aabd283e4f521e7f1dddd64cc8921abf2de1bcee2513a47c9"
+              }
             }
           ],
           "linux-arm64": [
@@ -44,7 +48,11 @@
               "package": "@moonshot-ai/kimi-code",
               "version": "2.7.2",
               "integrity": "sha512-Eq7512ssQH632Tg7C1LIK10CykToqF2lpBdkFjJ1IjSV86fMjEHpwxuKoo6fjh5XpCbwtKwijB0hTTbyDRLM9w==",
-              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2"
+              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/kimi/2.7.2/package-lock.json",
+                "sha256": "7139599bb3a1de0aabd283e4f521e7f1dddd64cc8921abf2de1bcee2513a47c9"
+              }
             }
           ],
           "macos": [
@@ -53,7 +61,11 @@
               "package": "@moonshot-ai/kimi-code",
               "version": "2.7.2",
               "integrity": "sha512-Eq7512ssQH632Tg7C1LIK10CykToqF2lpBdkFjJ1IjSV86fMjEHpwxuKoo6fjh5XpCbwtKwijB0hTTbyDRLM9w==",
-              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2"
+              "display": "npm install -g @moonshot-ai/kimi-code@2.7.2",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/kimi/2.7.2/package-lock.json",
+                "sha256": "7139599bb3a1de0aabd283e4f521e7f1dddd64cc8921abf2de1bcee2513a47c9"
+              }
             }
           ]
         },

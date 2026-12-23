@@ -40,7 +40,11 @@
               "package": "@google/gemini-cli",
               "version": "0.70.0",
               "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
-              "display": "npm install -g @google/gemini-cli@0.70.0"
+              "display": "npm install -g @google/gemini-cli@0.70.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/gemini/0.70.0/package-lock.json",
+                "sha256": "9a11cd65c2a7b6644fa44f9d60951b84c64c76c32c9f310950d55c51335bab5b"
+              }
             }
           ],
           "linux-arm64": [
@@ -49,7 +53,11 @@
               "package": "@google/gemini-cli",
               "version": "0.70.0",
               "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
-              "display": "npm install -g @google/gemini-cli@0.70.0"
+              "display": "npm install -g @google/gemini-cli@0.70.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/gemini/0.70.0/package-lock.json",
+                "sha256": "9a11cd65c2a7b6644fa44f9d60951b84c64c76c32c9f310950d55c51335bab5b"
+              }
             }
           ],
           "macos": [
@@ -58,7 +66,11 @@
               "package": "@google/gemini-cli",
               "version": "0.70.0",
               "integrity": "sha512-5gilVH8BI2bjSCf+X6zgGpT75bLWzK9UoZS1akjaaBwgWhm1durzKkNC1M3FamcW40YoqV0PDi4hRCIsY3f9Sg==",
-              "display": "npm install -g @google/gemini-cli@0.70.0"
+              "display": "npm install -g @google/gemini-cli@0.70.0",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/gemini/0.70.0/package-lock.json",
+                "sha256": "9a11cd65c2a7b6644fa44f9d60951b84c64c76c32c9f310950d55c51335bab5b"
+              }
             }
           ]
         },

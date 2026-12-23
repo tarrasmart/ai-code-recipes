@@ -40,7 +40,11 @@
               "package": "@ampcode/cli",
               "version": "0.0.1795233642-g42d75f",
               "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
-              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/amp/0.0.1795233642-g42d75f/package-lock.json",
+                "sha256": "ac5ce0222bd9d224a9e6d83582cd27b892536fddf9e8f2283d80d3b47ab40fa5"
+              }
             }
           ],
           "linux-arm64": [
@@ -49,7 +53,11 @@
               "package": "@ampcode/cli",
               "version": "0.0.1795233642-g42d75f",
               "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
-              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/amp/0.0.1795233642-g42d75f/package-lock.json",
+                "sha256": "ac5ce0222bd9d224a9e6d83582cd27b892536fddf9e8f2283d80d3b47ab40fa5"
+              }
             }
           ],
           "macos": [
@@ -58,7 +66,11 @@
               "package": "@ampcode/cli",
               "version": "0.0.1795233642-g42d75f",
               "integrity": "sha512-JMAinQEvidREW5iXDuReVbgo/Cgwl9mDqiBmNeUDwJNlke82mfQs0KK2Cf314SJE6F9dD8lln/MAOS3R+7cWKg==",
-              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f"
+              "display": "npm install -g @ampcode/cli@0.0.1795233642-g42d75f",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/amp/0.0.1795233642-g42d75f/package-lock.json",
+                "sha256": "ac5ce0222bd9d224a9e6d83582cd27b892536fddf9e8f2283d80d3b47ab40fa5"
+              }
             }
           ]
         }

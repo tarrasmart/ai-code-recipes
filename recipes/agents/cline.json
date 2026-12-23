@@ -41,7 +41,11 @@
               "package": "cline",
               "version": "3.0.74",
               "integrity": "sha512-pCaRaJ6Jx50Urej+BYjpGkpZnFbPDCPsibKEbIjEuVxETXbZ/A1SMij8Thy8FobercevXX6hV7joAzU7OG5lzA==",
-              "display": "npm install -g cline@3.0.74"
+              "display": "npm install -g cline@3.0.74",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/cline/3.0.74/package-lock.json",
+                "sha256": "228cfc43ccd6cb53840b2df51af8032c3a60a753a34e47ef81c57d99fdf78132"
+              }
             }
           ],
           "linux-arm64": [
@@ -50,7 +54,11 @@
               "package": "cline",
               "version": "3.0.74",
               "integrity": "sha512-pCaRaJ6Jx50Urej+BYjpGkpZnFbPDCPsibKEbIjEuVxETXbZ/A1SMij8Thy8FobercevXX6hV7joAzU7OG5lzA==",
-              "display": "npm install -g cline@3.0.74"
+              "display": "npm install -g cline@3.0.74",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/cline/3.0.74/package-lock.json",
+                "sha256": "228cfc43ccd6cb53840b2df51af8032c3a60a753a34e47ef81c57d99fdf78132"
+              }
             }
           ],
           "macos": [
@@ -59,7 +67,11 @@
               "package": "cline",
               "version": "3.0.74",
               "integrity": "sha512-pCaRaJ6Jx50Urej+BYjpGkpZnFbPDCPsibKEbIjEuVxETXbZ/A1SMij8Thy8FobercevXX6hV7joAzU7OG5lzA==",
-              "display": "npm install -g cline@3.0.74"
+              "display": "npm install -g cline@3.0.74",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/cline/3.0.74/package-lock.json",
+                "sha256": "228cfc43ccd6cb53840b2df51af8032c3a60a753a34e47ef81c57d99fdf78132"
+              }
             }
           ]
         },

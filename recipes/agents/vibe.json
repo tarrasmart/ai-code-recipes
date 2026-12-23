@@ -42,7 +42,11 @@
                 "sha256:e9bac639bbcdb0cdf3b79f26e6751d0c1651958a6401ac463a7e4c678a8a31ef"
               ],
               "python": "3.14",
-              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/vibe/3.1.4/requirements.txt",
+                "sha256": "2049c3fb71dff3bb0de75d9434a10b74d9ba9cd13f58c6adad3ef8206653eef4"
+              }
             }
           ],
           "linux-arm64": [
@@ -54,7 +58,11 @@
                 "sha256:6a5806aab9b0db312bfcc0dfe3a326846a520ff6dff2329697520b4b81d4cf82"
               ],
               "python": "3.14",
-              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/vibe/3.1.4/requirements.txt",
+                "sha256": "2049c3fb71dff3bb0de75d9434a10b74d9ba9cd13f58c6adad3ef8206653eef4"
+              }
             }
           ],
           "macos": [
@@ -67,7 +75,11 @@
                 "sha256:6701299f31fb49b1c7de6ab50f43a8a3da0a2aa7f607e527e9a9c358f8e69ade"
               ],
               "python": "3.14",
-              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4"
+              "display": "uv tool install --python 3.14 mistral-vibe==3.1.4",
+              "lockfile": {
+                "url": "https://tarrasmart-code-recipes.pages.dev/locks/vibe/3.1.4/requirements.txt",
+                "sha256": "2049c3fb71dff3bb0de75d9434a10b74d9ba9cd13f58c6adad3ef8206653eef4"
+              }
             }
           ]
         },

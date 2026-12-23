@@ -280,6 +280,12 @@
           "type": "array",
           "maxItems": 16,
           "items": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^[^/~{}\\s\\\\][^{}\\s\\\\]*$" }
+        },
+        "limitPatterns": {
+          "description": "Known refusal lines of the agent's service (a used-up free limit, a rate limit), matched on the phone against the session's screen text, rows joined by one space; the app then says the limit is reached.",
+          "type": "array",
+          "maxItems": 8,
+          "items": { "$ref": "#/$defs/pattern" }
         }
       }
     },
@@ -455,7 +461,13 @@
             },
             "python": { "type": "string", "pattern": "^3\\.[0-9]{1,2}$" },
             "with": { "type": "array", "maxItems": 8, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*$" } },
-            "env": { "allOf": [{ "$ref": "#/$defs/env" }, { "maxProperties": 8 }] }
+            "env": { "allOf": [{ "$ref": "#/$defs/env" }, { "maxProperties": 8 }] },
+            "lockfile": {
+              "type": "object",
+              "required": ["url", "sha256"],
+              "additionalProperties": false,
+              "properties": { "url": { "$ref": "#/$defs/https" }, "sha256": { "$ref": "#/$defs/sha256Hex" } }
+            }
           }
         },
         {
